@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0092",
+  "source": {
+    "runtime/je-node.exe": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+    "runtime/LICENSE-node-v24.18.0.txt": "148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5"
+  },
+  "port": {
+    "app/engines/je_guard.py": "a727db31d4dd8f5e9bcee46634cee5c6ed47f6b1fe01a0053acc9a72cb8a902f",
+    "app/engines/je92/version.js": "483ce0f4802734ed82426d8afba532dc32409eaa6de5856b5319feecfa747f56",
+    "app/engines/je92/xlsx.js": "cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41",
+    "app/engines/je92/engine.js": "cb4d7a40aa66000310409674d9c345221181903da8e9a2592e8907cdb29e5cfb",
+    "app/engines/je92/desk.js": "761994f5cc9b8866e420c99aa71e82d9a97c2078e5f24b3b1a3ba5654e16a0ba",
+    "app/engines/je92/index.html": "e8202ec4f4a3ec226744f4d5eaad9c9793cb7292427cbf9acbe22b8fcf4e2a71",
+    "app/engines/je92/profiles.js": "48bafefe556ec4ce80d87d258cfe261532433638ca91f6916967623ac90dcb71",
+    "app/engines/je92/connect.js": "ea592419aa88e21bcf32aa89eca3ff357add7c0d9b3baf390bf405eebc823a69",
+    "app/engines/je92/connect.css": "816027a28fbf9b73d5e2e12adec2b5fb7b1cb93baf9a361d25436af8cdb73fcf"
+  }
+}

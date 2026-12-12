@@ -1,0 +1,240 @@
+[
+  {
+    "saleCNY": 900000,
+    "driftBandCents": [
+      0,
+      0,
+      0
+    ],
+    "pineCents": 0,
+    "carryCents": 0,
+    "netCents": 130000000,
+    "dueCents": [
+      54000000,
+      27000000,
+      9000000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1000000,
+    "driftBandCents": [
+      0,
+      0,
+      0
+    ],
+    "pineCents": 0,
+    "carryCents": 0,
+    "netCents": 140000000,
+    "dueCents": [
+      60000000,
+      30000000,
+      10000000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1250000,
+    "driftBandCents": [
+      1500000,
+      0,
+      0
+    ],
+    "pineCents": 1125000,
+    "carryCents": 2625000,
+    "netCents": 162375000,
+    "dueCents": [
+      73500000,
+      36375000,
+      15125000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1500000,
+    "driftBandCents": [
+      3000000,
+      0,
+      0
+    ],
+    "pineCents": 2250000,
+    "carryCents": 5250000,
+    "netCents": 184750000,
+    "dueCents": [
+      87000000,
+      42750000,
+      20250000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1750000,
+    "driftBandCents": [
+      3000000,
+      3000000,
+      0
+    ],
+    "pineCents": 3375000,
+    "carryCents": 9375000,
+    "netCents": 205625000,
+    "dueCents": [
+      99000000,
+      49125000,
+      26875000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 2000000,
+    "driftBandCents": [
+      3000000,
+      6000000,
+      0
+    ],
+    "pineCents": 4500000,
+    "carryCents": 13500000,
+    "netCents": 226500000,
+    "dueCents": [
+      111000000,
+      55500000,
+      33500000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 2500000,
+    "driftBandCents": [
+      3000000,
+      6000000,
+      9000000
+    ],
+    "pineCents": 6750000,
+    "carryCents": 24750000,
+    "netCents": 265250000,
+    "dueCents": [
+      132000000,
+      68250000,
+      49750000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 3000000,
+    "driftBandCents": [
+      3000000,
+      6000000,
+      18000000
+    ],
+    "pineCents": 9000000,
+    "carryCents": 36000000,
+    "netCents": 304000000,
+    "dueCents": [
+      153000000,
+      81000000,
+      66000000
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 999999,
+    "driftBandCents": [
+      0,
+      0,
+      0
+    ],
+    "pineCents": 0,
+    "carryCents": 0,
+    "netCents": 139999900,
+    "dueCents": [
+      59999940,
+      29999970,
+      9999990
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1000001,
+    "driftBandCents": [
+      6,
+      0,
+      0
+    ],
+    "pineCents": 5,
+    "carryCents": 11,
+    "netCents": 140000089,
+    "dueCents": [
+      60000054,
+      30000025,
+      10000021
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1499999,
+    "driftBandCents": [
+      2999994,
+      0,
+      0
+    ],
+    "pineCents": 2249996,
+    "carryCents": 5249990,
+    "netCents": 184749910,
+    "dueCents": [
+      86999946,
+      42749974,
+      20249980
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1500001,
+    "driftBandCents": [
+      3000000,
+      12,
+      0
+    ],
+    "pineCents": 2250005,
+    "carryCents": 5250017,
+    "netCents": 184750083,
+    "dueCents": [
+      87000048,
+      42750025,
+      20250027
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 1999999,
+    "driftBandCents": [
+      3000000,
+      5999988,
+      0
+    ],
+    "pineCents": 4499996,
+    "carryCents": 13499984,
+    "netCents": 226499916,
+    "dueCents": [
+      110999952,
+      55499974,
+      33499974
+    ],
+    "remainingCents": 40000000
+  },
+  {
+    "saleCNY": 2000001,
+    "driftBandCents": [
+      3000000,
+      6000000,
+      18
+    ],
+    "pineCents": 4500005,
+    "carryCents": 13500023,
+    "netCents": 226500077,
+    "dueCents": [
+      111000042,
+      55500025,
+      33500033
+    ],
+    "remainingCents": 40000000
+  }
+]

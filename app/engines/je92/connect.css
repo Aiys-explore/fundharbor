@@ -1,0 +1,19 @@
+#fh-strip{display:flex;align-items:center;gap:18px;padding:7px 20px;color:#ecf6fd;background:#163245;font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;flex:none;min-height:40px;z-index:450;position:relative}
+#fh-strip strong{font-size:16px;letter-spacing:-.4px;color:#fff}
+#fh-strip strong:before{content:"";display:inline-block;background:#ff8553;border-radius:3px;width:8px;height:15px;vertical-align:middle;margin-right:8px}
+#fh-fund,#fh-state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fh-state{color:#aed4ea;flex:1}#fh-state.err{color:#ffcc9b}
+#fh-strip button{margin-left:auto;background:#24465c;border:1px solid #688599;border-radius:6px;color:#fff;cursor:pointer;padding:3px 12px;font-size:12px}
+#app.app-top-only{height:calc(100vh - 42px)}
+@media(max-width:760px){#fh-strip{padding:7px 10px;gap:8px}#fh-state{display:none}#fh-strip button{flex-shrink:0}}
+:root[data-je-theme="fundharbor"]{--bg:#fafaf8;--text:#20241f;--card:#fff;--primary:#bd4620;--muted:#68716d;--border:#dddeda;--product-active:#b74422;--product-active-ink:#fff;--accent:#b74422}
+[data-je-theme="fundharbor"] #app.app-top-only{min-height:calc(100vh - 50px);height:auto}
+[data-je-theme="fundharbor"] #view{max-width:1680px;margin-inline:auto}
+[data-je-theme="fundharbor"] #view h2{font-weight:580;letter-spacing:-.3px;font-size:23px}
+[data-je-theme="fundharbor"] #view button,[data-je-theme="fundharbor"] dialog button{border-radius:6px;box-shadow:none;transition:background-color .18s,border-color .18s}
+[data-je-theme="fundharbor"] #view .primary,[data-je-theme="fundharbor"] dialog button.primary{background:#24332f;color:white;border-color:#24332f}
+[data-je-theme="fundharbor"] #view button:hover{border-color:#bd4620}
+[data-je-theme="fundharbor"] #view :is(td,th){padding:10px 11px;font-size:13px}
+[data-je-theme="fundharbor"] #view .card{box-shadow:none;border-radius:9px;border:1px solid var(--border)}
+[data-je-theme="fundharbor"] #view .table-wrap{border-color:var(--border)}
+[data-je-theme="fundharbor"] #view button:disabled{opacity:.5}
+[data-je-theme="fundharbor"] #app-header{border-bottom:1px solid #d6dcd8;box-shadow:none}

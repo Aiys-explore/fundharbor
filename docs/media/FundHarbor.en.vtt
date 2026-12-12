@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.633 --> 00:00:06.467
+One exit. Two carry calculations. A gap of CNY 166,500.
+
+00:00:06.667 --> 00:00:10.387
+Which clause would you check before signing off?
+
+00:00:11.100 --> 00:00:14.278
+A survey of more than 300 private capital GPs found that
+
+00:00:14.467 --> 00:00:21.414
+88% reported that their finance and
+operations teams spent 11–50% of their time
+
+00:00:21.600 --> 00:00:25.014
+checking, reconciling or rebuilding administrator outputs.
+
+00:00:25.733 --> 00:00:30.415
+Cash passes through several hands on its way
+from a bank statement to an investor notice.
+
+00:00:30.600 --> 00:00:37.364
+An old clause can change each payout
+even when every sheet balances.
+
+00:00:38.067 --> 00:00:41.143
+That is why I built FundHarbor,
+an open-source local workbench.
+
+00:00:41.333 --> 00:00:45.378
+Let’s follow the money through a fictional fund.
+
+00:00:46.100 --> 00:00:51.946
+Download and extract the source. Run Prepare
+Windows once to verify the dependencies.
+
+00:00:52.133 --> 00:00:58.058
+Open FundHarbor Demo. The browser connects
+locally. Switch languages at the top right.
+
+00:00:58.767 --> 00:01:02.729
+Choose Maker to enter the demo. Switch accounts to review.
+
+00:01:02.900 --> 00:01:07.715
+A maker cannot approve their own
+submission, even with both roles.
+
+00:01:08.433 --> 00:01:14.131
+Start with the investor. When do records
+expire? Are there any special terms?
+
+00:01:14.300 --> 00:01:19.737
+Some agreements charge fees on paid-in
+capital. Others use a negotiated rate.
+
+00:01:20.467 --> 00:01:24.480
+Separate investment capital from
+management fees in the call.
+
+00:01:24.667 --> 00:01:30.676
+Match receipts against the bank statement.
+Calls and cash received stay separate.
+
+00:01:31.400 --> 00:01:37.151
+For each journal, the maker checks the accounts,
+currency, exchange rate and debit or credit.
+
+00:01:37.333 --> 00:01:41.741
+Post after review. Trace a discrepancy back to its source.
+
+00:01:42.467 --> 00:01:46.254
+Track an investment from setup and
+closing through valuation and exit.
+
+00:01:46.433 --> 00:01:51.017
+A sale can precede collection. An
+expense can accrue before payment.
+
+00:01:51.733 --> 00:01:56.052
+Select Keel Opportunities and
+set the date to 1 January 2026.
+
+00:01:56.233 --> 00:02:03.849
+Each project cost one million. Cobalt returned
+2.5 million. Juniper is still held at 400,000.
+
+00:02:04.567 --> 00:02:10.359
+Open Carry terms. Drift’s 900,000 gain
+runs through three marginal tiers.
+
+00:02:10.533 --> 00:02:16.299
+Each tier covers 300,000. Charges of
+30,000, 60,000 and 90,000 total 180,000.
+
+00:02:16.467 --> 00:02:19.144
+Only the last tier attracts 30%.
+
+00:02:19.867 --> 00:02:25.090
+Pine’s deal-specific clause charges 15% on its 450,000 gain.
+
+00:02:25.267 --> 00:02:29.712
+Add 67,500 for total carry of 247,500.
+
+00:02:29.900 --> 00:02:34.199
+The GP’s own investment carries no fee in this example.
+
+00:02:34.900 --> 00:02:39.448
+Preview, review and post the accrual. Then
+propose a 2.5 million distribution for Cobalt.
+
+00:02:39.633 --> 00:02:46.292
+Check all three allocations. Release the
+prior accrual to avoid charging twice.
+
+00:02:47.000 --> 00:02:53.594
+Return to the opening question. The whole-fund comparison
+includes Juniper’s loss and uses the general terms.
+
+00:02:53.767 --> 00:02:59.737
+That yields 81,000. It explains the 166,500 difference.
+
+00:02:59.933 --> 00:03:05.403
+Treat this as a review flag. An unpaid
+amount is not a cash overpayment.
+
+00:03:06.133 --> 00:03:10.407
+Now consider a three-level group. Which
+entities belong in consolidation?
+
+00:03:10.600 --> 00:03:17.423
+Download the template and document the
+scope. One investment stays at fair value.
+
+00:03:18.133 --> 00:03:23.810
+Inventory costing 200,000 changed
+hands inside the group for 300,000.
+
+00:03:24.000 --> 00:03:30.084
+None reached an outside buyer. Eliminate
+the 100,000 profit in the worksheet.
+
+00:03:30.800 --> 00:03:37.248
+Group profit is 2.92 million. Owners receive 1.94
+million and non-controlling interests 980,000.
+
+00:03:37.433 --> 00:03:42.857
+Inspect the eliminations and export the
+workbook. Entity ledgers stay unchanged.
+
+00:03:43.567 --> 00:03:47.953
+Review the investment schedule and the cash
+flows behind the internal rate of return.
+
+00:03:48.133 --> 00:03:53.252
+Check the statement reconciliations
+before releasing the report.
+
+00:03:53.967 --> 00:03:59.666
+Merge approved figures into the notice template.
+Check each recipient, amount and attachment.
+
+00:03:59.833 --> 00:04:05.796
+Export a message file or create a local
+draft. A person decides when to send.
+
+00:04:06.500 --> 00:04:12.807
+Roles share one computer. Cross-device collaboration
+and direct bank connections are out of scope.
+
+00:04:13.000 --> 00:04:17.672
+Mid-period acquisitions and
+cross-holdings need separate analysis.
+
+00:04:18.400 --> 00:04:21.056
+Find the source, examples and instructions here.
+
+00:04:21.233 --> 00:04:25.695
+Change the exit proceeds and see
+which carry tier moves first.
+

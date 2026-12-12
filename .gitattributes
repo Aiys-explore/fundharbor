@@ -1,0 +1,13 @@
+# Byte-for-byte source delivery on Windows, including integrity-checked JS and archives.
+* -text
+*.docx binary
+*.xlsx binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.zip binary
+app/engines/je92/xlsx.js linguist-vendored
+app/static/ui.* linguist-generated
+app/engines/je_guard.py linguist-generated

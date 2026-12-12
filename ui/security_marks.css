@@ -1,0 +1,177 @@
+.fh-marks, .fh-mark-evidence {
+  container-type: inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.fh-marks {border-block: 1px solid var(--line); margin-bottom: 12px}
+.fh-marks .marks-title, .fh-marks .marks-tools, .fh-marks .marks-bar,
+.fh-marks .marks-actions, .marks-caption, .marks-id {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+.fh-marks .marks-title {width: 100%; padding: 13px 0; font-weight: 600; font-size: 14px}
+.fh-marks .marks-title::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-inline: 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.fh-marks .marks-title[aria-expanded=true]::before {transform: rotate(45deg)}
+.fh-marks .marks-tools {align-items: end; margin: 2px 0 10px}
+.fh-marks .marks-tools small, .fh-marks .marks-actions small {flex: 1 1 15rem}
+.fh-marks .marks-bar {margin: 10px 0; color: var(--muted)}
+.fh-marks .marks-bar b {color: var(--ink)}
+.fh-marks .marks-bar .b {margin-left: auto}
+.fh-marks .b {white-space: normal; max-width: 100%; margin: 0}
+.fh-marks p, .fh-marks .note {margin: 8px 0 12px; font-size: 13px}
+.fh-marks .marks-notice {color: var(--ink); padding-left: 10px; border-left: 2px solid var(--accent)}
+.fh-marks h3 {font-size: 14px; margin: 14px 0 8px}
+.fh-marks fieldset {min-width: 0; margin: 12px 0; padding: 0; border: 0}
+.fh-marks label, .fh-marks .note>div {min-width: 0; max-width: 100%}
+.fh-marks input, .fh-marks select {width: 100%; min-width: 0; max-width: 100%}
+.fh-marks .marks-source, .fh-marks .marks-inputs {
+  display: grid;
+  gap: 10px 14px;
+  grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+  margin-block: 10px;
+}
+.fh-marks .marks-position {padding: 14px 0; border-top: 1px solid var(--line)}
+.fh-marks .marks-position:first-of-type {margin-top: 12px}
+.marks-id {gap: 4px 12px}
+.marks-id b {font-size: 14px}
+.marks-id small {margin-block: 0}
+.marks-id span {color: var(--muted)}
+.marks-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(7.75rem,100%),1fr));
+  margin: 8px 0 0;
+  gap: 8px 12px;
+}
+.marks-metrics>div {min-width: 0; align-self: end}
+.marks-metrics dt {font-size: 12px; color: var(--muted); line-height: 1.4}
+.marks-metrics dd {margin: 2px 0 0; font-size: 14px; line-height: 1.4}
+.marks-projected dd {font-weight: 600}
+.marks-metrics .marks-gain {color: var(--green)}
+.marks-metrics .marks-loss {color: #953616}
+.fh-marks .marks-inputs {
+  grid-template-columns: minmax(10rem,1.2fr) repeat(2,minmax(0,1fr)) minmax(0,2fr);
+  margin: 12px 0 0;
+}
+.fh-marks .marks-inputs .marks-reason {grid-column-end: -1}
+.fh-marks .marks-inputs .marks-reason:nth-child(2) {grid-column: 2/-1}
+.fh-marks .marks-inputs .marks-reason:nth-child(3) {grid-column: 3/-1}
+.fh-marks .marks-inputs input[inputmode=decimal] {text-align: right}
+.fh-marks .marks-inputs input[aria-invalid=true] {border-color: #a93c1d}
+.fh-marks .marks-error {grid-column: 1/-1; color: #953616}
+.marks-totals {background: var(--faint); padding: 12px; border-radius: 7px; margin-block: 8px}
+.marks-totals .marks-metrics dd {font-weight: 600}
+.marks-caption {justify-content: space-between}
+.fh-marks .marks-actions {margin: 12px 0}
+.fh-marks .marks-preview {margin-block: 16px}
+.fh-marks .marks-history {margin-block: 16px}
+.fh-marks .table, .fh-mark-evidence .table {
+  max-width: 100%;
+  max-height: 24rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-block: 8px;
+}
+.fh-marks .table th, .fh-mark-evidence .table th {position: sticky; top: 0; z-index: 1}
+.fh-marks .table :is(th,td), .fh-mark-evidence .table :is(th,td) {padding: 9px 10px; font-size: 13px}
+.fh-marks .marks-certificate {border-top: 1px solid var(--line); padding: 6px 0}
+.fh-marks summary {cursor: pointer; color: var(--accent); font-weight: 500; padding: 6px 0}
+.fh-marks summary:focus-visible {outline: 2px solid var(--accent); outline-offset: 2px}
+.fh-mark-evidence .table table {table-layout: fixed}
+.fh-mark-evidence .table :is(th,td) {vertical-align: top; text-align: left; white-space: normal; overflow-wrap: anywhere}
+.fh-mark-evidence .table :is(th,td):last-child {width: 53%}
+.fh-mark-evidence .table .marks-id, .marks-evidence-input {display: grid; gap: 3px}
+.fh-mark-evidence .table .marks-metrics {margin-top: 0; grid-template-columns: repeat(3,minmax(0,1fr))}
+.fh-mark-evidence .table dd {font-size: 13px}
+.fh-mark-evidence .je-hash {overflow-wrap: anywhere}
+
+@container (max-width: 850px) {
+  .marks-metrics {grid-template-columns: repeat(3,minmax(0,1fr))}
+  .fh-marks .marks-inputs {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .fh-marks .marks-inputs .marks-reason:nth-child(n) {grid-column: auto}
+  .fh-marks .marks-inputs .marks-reason:nth-child(3) {grid-column: 1/-1}
+  .fh-mark-evidence .table .marks-metrics {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@container (max-width: 640px) {
+  .fh-mark-evidence .table table, .fh-mark-evidence .table tbody {display: block}
+  .fh-mark-evidence .table thead {position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden}
+  .fh-mark-evidence .table tr {display: grid; gap: 6px; border-block-start: 1px solid var(--line); padding: 10px 0}
+  .fh-mark-evidence .table tr td:nth-child(n) {display: block; width: 100%; max-width: none; min-width: 0; padding: 0; border: 0}
+  .fh-mark-evidence .table .marks-id, .marks-evidence-input {display: flex; flex-wrap: wrap; gap: 4px 10px}
+  .fh-mark-evidence .table .marks-metrics {margin-top: 4px}
+}
+@container (max-width: 510px) {
+  .fh-marks .marks-title small {flex-basis: 100%; padding-left: 24px}
+  .fh-marks .marks-bar .b {margin-left: 0}
+  .fh-marks .marks-source, .fh-marks .marks-inputs {grid-template-columns: minmax(0,1fr)}
+  .marks-metrics {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .fh-marks .marks-tools {gap: 10px}
+  .fh-marks .marks-tools label {flex: 1 1 9rem}
+  .fh-marks .marks-actions .b {flex: 1 1 auto}
+}
+
+/* Keep short evidence lists fully visible inside the accounting drawer. */
+.fh-mark-evidence .table:not(:has(tbody tr:nth-child(6))) {max-height: none}
+@container (max-width: 510px) {
+  .fh-marks :is(.marks-history,.marks-preview) > .table :is(table,tbody) {display: block}
+  .fh-marks :is(.marks-history,.marks-preview) > .table thead {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden
+  }
+  .fh-marks :is(.marks-history,.marks-preview) > .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fh-marks :is(.marks-history,.marks-preview) > .table td:nth-child(n) {
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 0;
+  }
+  .fh-marks :is(.marks-history,.marks-preview) > .table td:nth-child(even) {text-align: right}
+  .fh-marks .marks-history .table td:nth-child(3)::before {content: 'CNY '; color: var(--muted)}
+  .fh-marks .marks-preview > .table td:nth-child(3)::before {content: '借  '; color: var(--muted)}
+  .fh-marks .marks-preview > .table td:nth-child(4)::before {content: '贷  '; color: var(--muted)}
+  .fh-marks:lang(en) .marks-preview > .table td:nth-child(3)::before {content: 'Dr  '}
+  .fh-marks:lang(en) .marks-preview > .table td:nth-child(4)::before {content: 'Cr  '}
+}
+
+.fh-marks .marks-paste {margin-block: 6px 10px}
+.fh-marks .marks-paste textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: 13px/1.6 Consolas, monospace;
+  tab-size: 12;
+}
+.fh-marks .marks-paste label {margin-top: 8px}
+.fh-marks .marks-paste .marks-actions {gap: 8px}
+
+.marks-pages {display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-block: 8px}
+.marks-pages button {padding-block: 6px; color: var(--accent)}
+.je-desk .marks-pages select, .fh-mark-evidence .marks-pages select {
+  width: auto;
+  padding: 6px 8px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}

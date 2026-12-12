@@ -1,0 +1,17 @@
+{
+  "pymupdf-1.28.0.dist-info/COPYING": "40e60697600535eabfb5ae05f72829d88cfe8d02dd4792f5a754f6f51dabe55b",
+  "pymupdf-1.28.0.dist-info/METADATA": "f0e2033d3c1efb8d58c4f4650110319a63aa36d0070a9a224b956e03640d5d05",
+  "pymupdf/__init__.py": "16929dab87b4e55c2b2cb1a9eb3ab947c6335c203edc31723af480cfa22903b5",
+  "pymupdf/__main__.py": "763a97305937d0665a43d4b6920924efb15d8f87795ec2926c09f9da69bfd2cb",
+  "pymupdf/_apply_pages.py": "720b52015d70320bb3603c1a724c0741c9b53e87a9943ec96a911ef38b5bd457",
+  "pymupdf/_build.py": "c9d8a6282b321d9bb9588f6197b4756e0bf43b7fa76dc0fc543bef0429d7d2bf",
+  "pymupdf/_extra.pyd": "2f40b8c8c1ea0e76e3443f1c7b0cc7830dac61667537ce4c6bc92d495a5a94d8",
+  "pymupdf/_mupdf.pyd": "000d93f313bd541de0a302e3c17b8a4ce51afe788c6062b225b2d02d52cea7ec",
+  "pymupdf/_wxcolors.py": "02363faab89d46857e25e7ca88707ca2975d36754a4fa9fd1d15081fc523ac1d",
+  "pymupdf/extra.py": "1888affc6f914edef4730c87bcb19849d5f10c9f65334fd329e728565a9980a3",
+  "pymupdf/mupdf.py": "1a3303ca783c5df8587b664574312b59d224bea2eacf020e5209f071a4cd3553",
+  "pymupdf/mupdfcpp64.dll": "6d26bbdcbbb2489fd1343a7f317aecd5614243b98d6db5c3776db170a6edfea7",
+  "pymupdf/pymupdf.py": "4e6040168b78f7ddf96f6ce4b0ddb59e6702a979b55704e62c38b9b430596352",
+  "pymupdf/table.py": "fde260d7c885eae39c65766107c80016956c4a91a9cd19eb82b64a724daf90b6",
+  "pymupdf/utils.py": "cc172067fe277068a3abdb9c8886efbfacaabc9b261f82ecb686ecd85fb7622d"
+}

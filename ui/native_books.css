@@ -1,0 +1,75 @@
+.native-books {
+  --nb-border:var(--line,#dedfd9);
+  --nb-text:var(--ink,#20221f);
+  --nb-muted:var(--muted,#626760);
+  --nb-green:var(--green,#26765a);
+  color:var(--nb-text);
+  font:14px/1.55 'Segoe UI','Microsoft YaHei UI',sans-serif;
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+  max-width:100%;
+  padding:20px 0;
+  border-block:1px solid var(--nb-border);
+  margin-block:16px;
+}
+.native-books *{box-sizing:border-box}
+.native-books :is(button,select,input){font:inherit;color:inherit}
+.native-books :is(button,select,input:not([type=checkbox])){background:white;border:1px solid var(--nb-border);border-radius:7px;padding:8px 12px;min-width:0;max-width:100%}
+.native-books :is(button,summary,select){cursor:pointer}
+.native-books button:hover:not(:disabled),.native-books summary:hover{color:var(--nb-green);border-color:var(--nb-green)}
+.native-books button:disabled,.native-books input:disabled{cursor:default;opacity:.55}
+.native-books :is(input,select,button,summary,.nb-scroll):focus-visible{outline:2px solid var(--nb-green);outline-offset:2px}
+.native-books .nb-heading,.native-books .nb-controls,.native-books .nb-summary,.native-books .nb-filters,.native-books .nb-tabs,.native-books .nb-pages{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.native-books .nb-heading{justify-content:space-between;gap:12px}
+.native-books h3{font-size:17px;line-height:1.5;font-weight:600;margin:0 0 6px}
+.native-books p{font-size:13px;color:var(--nb-muted);line-height:1.65;margin:5px 0;overflow-wrap:anywhere}
+.native-books .nb-controls{align-items:flex-end;margin:16px 0}
+.native-books .nb-controls label{display:grid;gap:5px;font-size:13px;min-width:0;flex:1 0 148px;max-width:100%}
+.native-books .nb-controls label:first-child{flex:2 0 180px}
+.native-books .nb-controls :is(input,select){font-size:14px;width:100%;min-height:40px}
+.native-books .nb-controls button{min-height:40px}
+.native-books button.nb-primary,.native-books button.nb-primary:hover:not(:disabled){background:var(--nb-text);color:#fff;border-color:var(--nb-text);padding-inline:20px}
+.native-books .nb-summary{padding:14px 0 8px;border-top:1px solid var(--nb-border);gap:6px 22px}
+.native-books .nb-summary strong{font-weight:600}
+.native-books .nb-ok{color:var(--nb-green)}
+.native-books .nb-warning,.native-books .nb-issues summary{color:#9b391a}
+.native-books .nb-issues{max-height:175px;overflow:auto;padding:8px 0;font-size:13px;overflow-wrap:anywhere}
+.native-books .nb-issues div{margin:4px 0}
+.native-books .nb-tabs{margin:14px 0;border-bottom:1px solid var(--nb-border);gap:0 22px}
+.native-books .nb-tabs button{padding:10px 0;background:none;border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--nb-muted)}
+.native-books .nb-tabs button[aria-pressed=true]{border-color:var(--accent,#c74b23);font-weight:600;color:var(--nb-text)}
+.native-books .nb-tabs span{font-size:12px;color:var(--nb-muted);margin-left:3px}
+.native-books .nb-filters{font-size:13px;margin:12px 0}
+.native-books .nb-filters input[type=search]{flex:1 1 230px}
+.native-books .nb-filters select{max-width:min(290px,100%)}
+.native-books .nb-filters label{display:flex;align-items:center;gap:6px}
+.native-books .nb-filters input[type=checkbox]{accent-color:var(--nb-green)}
+.native-books .nb-focus{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--nb-text);margin:10px 0}
+.native-books .nb-empty{padding:22px;text-align:center;background:#f3f4f0}
+.native-books .nb-scroll{max-width:100%;max-height:min(63vh,720px);overflow:auto;overscroll-behavior:contain}
+.native-books table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:left;white-space:nowrap}
+.native-books :is(td,th){border:0;border-bottom:1px solid var(--nb-border);padding:10px 12px;vertical-align:top;line-height:1.55}
+.native-books th{position:sticky;top:0;background:#eef0ec;font-weight:500;z-index:1;text-align:left}
+.native-books th:first-child,.native-books td:first-child{position:sticky;left:0;z-index:2}
+.native-books td:first-child{z-index:1;background:var(--paper,#fafaf8)}
+.native-books tbody tr:hover td{background:#f3f5f1}
+.native-books td:last-child{text-align:left}
+.native-books :is(td,th).nb-number{text-align:right}
+.native-books td small{display:block;max-width:210px;white-space:normal;overflow-wrap:anywhere;color:var(--nb-muted);font-size:12px}
+.native-books td .nb-code{color:var(--nb-green);font-weight:600;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;max-width:190px;white-space:normal;overflow-wrap:anywhere}
+.native-books .nb-flags{display:flex;flex-wrap:wrap;gap:4px;max-width:270px}
+.native-books .nb-flags span{border-radius:4px;color:#8c391c;background:#fcf0e7;padding:2px 5px;font-size:12px;white-space:normal}
+.native-books td summary{color:var(--nb-green);margin-top:4px}
+.native-books .nb-trace{width:min(310px,60vw);white-space:normal;overflow-wrap:anywhere;line-height:1.65;margin-top:8px}
+.native-books .nb-trace button{margin-top:8px}
+.native-books .nb-pages{justify-content:flex-end;padding-top:12px;font-size:13px}
+@media(max-width:640px){
+  .native-books .nb-controls{gap:10px}
+  .native-books .nb-controls label:first-child{flex-basis:100%}
+  .native-books .nb-controls label{flex:1 1 136px}
+  .native-books .nb-tabs{gap:0 14px}
+  .native-books .nb-filters{gap:8px}
+  .native-books .nb-filters input[type=search]{flex-basis:100%}
+  .native-books :is(th,td){padding:8px}
+  .native-books td:first-child small,.native-books td .nb-code{max-width:112px}
+}

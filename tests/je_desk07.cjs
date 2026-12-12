@@ -1,0 +1,106 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs'),os=require('os'),assert=require('assert/strict'),path=require('path')
+const root=path.resolve(process.argv[2]||'.'),shots=path.resolve('.qa')
+fs.mkdirSync(shots,{recursive:true})
+const work=fs.mkdtempSync(path.join(shots,'FundHarbor 验收-'))
+const servers=[],errors=[],requests=new Set()
+async function start(demo){
+ const proc=spawn(path.join(root,'runtime/python.exe'),['-B','app/server.py','--headless','--data',work,...(demo?['--demo']:[])],{cwd:root,windowsHide:true})
+ servers.push(proc)
+ proc.stderr.on('data',s=>{errors.push(s.toString());console.error(s.toString().slice(0,700))})
+ proc.on('error',e=>errors.push(e.message))
+ return new Promise((res,rej)=>{proc.stdout.once('data',s=>res(s.toString().trim()));proc.once('exit',()=>rej(Error('Server exit')))})
+}
+async function main(){
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ const page=await browser.newPage({viewport:{width:1366,height:768},acceptDownloads:true})
+ page.setDefaultTimeout(6000)
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='127.0.0.1'||u.protocol==='blob:')return r.continue();requests.add(u.hostname);return r.abort()})
+ const role=(s)=>page.getByRole('button',{name:s,exact:true}),click=s=>role(s).last().click()
+ const fill=(n,v)=>page.locator('[name="'+n+'"]').fill(v),visible=s=>page.getByText(s,{exact:true}).first().waitFor({state:'visible'})
+ const shot=async name=>{await page.screenshot({path:path.join(shots,name+'.png'),animations:'disabled',fullPage:true})}
+ const close=async()=>{await click('Close');await page.locator('[role=dialog]').waitFor({state:'detached'})}
+ const trace=[]
+ let desk
+ try{
+   await page.goto(await start(true));await click('Switch to English')
+   await page.locator('.ids button').filter({hasText:'Maker 01'}).click()
+   await page.locator('.fundline select').selectOption({label:'Harbor I'})
+   await page.locator('h1').filter({hasText:'Harbor I'}).waitFor()
+   await click('Ledger')
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) .je-title').click()
+   await visible('Refresh working copy')
+   const tab=page.waitForEvent('popup')
+   await page.getByRole('link',{name:'Open JE desk (Chinese)'}).click()
+   desk=await tab
+   desk.on('pageerror',e=>errors.push(e.message))
+   desk.on('response',async r=>{if(r.status()>=400)trace.push([r.status(),new URL(r.url()).pathname,(await r.text().catch(()=>'')).slice(0,170)])})
+   desk.setDefaultTimeout(6500)
+   await desk.locator('#fh-fund').waitFor()
+   await desk.locator('#view').getByText(/主体|账套/).first().waitFor()
+   await desk.screenshot({path:path.join(shots,'je-original.png'),animations:'disabled'})
+   await desk.getByRole('button',{name:'新建主体账套',exact:true}).click()
+   await desk.getByLabel('新主体名称').fill('Harbor I USD')
+   await desk.getByRole('button',{name:'创建账套',exact:true}).click()
+   await desk.getByText('Harbor I USD',{exact:true}).first().waitFor({state:'attached'})
+   await desk.waitForFunction(()=>window.JEStore?._dbRevision>=1)
+   await desk.reload()
+   await desk.waitForFunction(()=>window.JEStore?.ready&&window.JEStore?._dbRevision>=1)
+   await desk.locator('#view').getByText(/主体/).first().waitFor({state:'visible'})
+   const info=await desk.evaluate(async()=>{
+     const d=await JEStore.backup(),b=d.stores.books[0]
+     if(!b||b.name!=='Harbor I USD')throw Error('Lost book on refresh')
+     const coa=[['1101','银行存款'],['6101','利息收入']]
+     for(let [code,name] of coa)JEBooks.put(d,'coa',{book_id:b.id,entity:b.name,code,name})
+     await JEStore.commit(d)
+     const v=await JEStore.backup()
+     const lines=['D','C'].map((dr_cr,i)=>({dr_cr,code:coa[i][0],currency:'HKD',amount_cents:7800,usd_cents:1000}))
+     const date='2026-11-21'
+     JEBooks.put(v,'vouchers',{id:11,book_id:b.id,entity:b.name,date,period:'2026-11',no:'MJ-2026-11-00011',source_ids:[],entry_mode:'manual',description:'Synthetic interest',manual_reason:'QA original row 11',lines})
+     await JEStore.commit(v,{operation:'manual_voucher'})
+     return {rules:v.stores.rules.length,quality:v.stores.quality_rules.length}
+   })
+   assert.ok(info.rules&&info.quality)
+   await desk.screenshot({path:path.join(shots,'je-entity.png'),animations:'disabled'})
+   await desk.close();desk=null
+   await click('Refresh working copy')
+   await page.locator('.je-desk').getByText('MJ-2026-11-00011').waitFor()
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) tbody input').first().check()
+   await page.locator('.je-batch input').nth(0).fill('7.1285')
+   await page.locator('.je-batch input').nth(1).fill('QA rate Nov 21')
+   await click('Preview translation · 1')
+   await page.locator('.je-batch h3').filter({hasText:'71.29'}).waitFor()
+   await shot('je-preview')
+   await page.locator('.je-batch input[type=checkbox]').check()
+   await click('Submit batch · 1')
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) .tabs [aria-pressed=true]').filter({hasText:'In review'}).waitFor()
+   await click('Switch profile')
+   await page.locator('.ids button').filter({hasText:'Reviewer 02'}).click()
+   await page.locator('[role=dialog]').waitFor({state:'detached'})
+   await page.locator('.fundline select').selectOption({label:'Harbor I'})
+   await click('Ledger')
+   if((await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) .je-title').getAttribute('aria-expanded'))==='false')await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) .je-title').click()
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) tbody input').first().check()
+   await page.locator('.je-batch select').selectOption('approve')
+   await page.locator('.je-batch input[type=checkbox]').check()
+   await click('Confirm decision · 1')
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) .tabs [aria-pressed=true]').filter({hasText:'Approved'}).waitFor()
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) tbody input').first().check()
+   await page.locator('.je-batch input[type=checkbox]').check()
+   await click('Post batch · 1')
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) .tabs [aria-pressed=true]').filter({hasText:'Posted'}).waitFor()
+   await page.locator('.je-desk:not(.fin-desk):not(.grp-desk):not(.eq-compare) tbody').getByText('71.29').waitFor()
+   await shot('je-posted')
+   await page.setViewportSize({width:390,height:850})
+   assert.ok(await page.evaluate(()=>innerWidth>=document.documentElement.scrollWidth))
+   await shot('je-phone')
+   console.log('JE 0092 actual browser entity, defaults, commit, approval and posting confirmed',info)
+   assert.deepEqual(errors,[])
+ }catch(e){
+   if(desk){console.log((await desk.locator('body').innerText()).slice(-680));await desk.screenshot({path:path.join(shots,'je-desk-error.png')})}
+   console.log('App',(await page.locator('body').innerText()).slice(-450),errors,trace)
+   await shot('je-failure')
+   throw e
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(String(e).replace(/#[\w-]{30,}/g,'#...'));process.exitCode=1}).finally(()=>{for(let s of servers)s.kill()})

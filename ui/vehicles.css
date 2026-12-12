@@ -1,0 +1,85 @@
+.fh-vehicles {
+  margin-block: 18px 24px;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  min-width: 0;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.fh-vehicles [hidden] { display: none }
+.fh-vehicles fieldset { margin: 0; padding: 0 0 18px; border: 0; min-inline-size: 0 }
+.fh-vehicles :is(.vh-bar,.vh-section,.vh-record,.vh-actions,.vh-switch) {
+  display: flex;
+  gap: 10px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fh-vehicles :is(.vh-bar,.vh-section,.vh-record) { justify-content: space-between }
+.fh-vehicles .vh-switch { font-size: 15px; font-weight: 600; padding-block: 16px; gap: 10px }
+.fh-vehicles .vh-switch span { font-size: 19px; color: var(--accent); width: 1em; text-align: center }
+.fh-vehicles .vh-switch small { font-weight: 400 }
+.fh-vehicles .vh-caption:focus { outline: none }
+.fh-vehicles fieldset .vh-bar { margin: 16px 0 10px }
+.fh-vehicles .vh-section { margin: 18px 0 8px; font-size: 13px }
+.fh-vehicles .vh-record { padding-block: 8px; border-bottom: 1px solid var(--faint); font-size: 13px }
+.fh-vehicles .vh-record > .b { justify-content: start; flex: 1 1 210px }
+.fh-vehicles .vh-actions { margin-block: 10px; gap: 8px 12px }
+.fh-vehicles .vh-ok { color: var(--green) }
+.fh-vehicles .vh-status { color: var(--accent) }
+.fh-vehicles .b { white-space: normal; min-width: 0 }
+.fh-vehicles :is(.vh-grid,.vh-line,.vh-facts) {
+  display: grid;
+  gap: 10px 14px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr));
+  align-items: end;
+  margin-block: 12px;
+  min-width: 0;
+}
+.fh-vehicles .vh-line {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(120px,.42fr) auto;
+  border-bottom: 1px solid var(--faint);
+  padding-bottom: 14px;
+}
+.fh-vehicles .vh-master {
+  grid-template-columns: minmax(86px,.65fr) minmax(130px,1.2fr) minmax(125px,.9fr) 80px minmax(150px,.95fr) minmax(135px,1.2fr) auto;
+}
+.fh-vehicles label { display: grid; gap: 6px; min-width: 0; font-size: 13px; color: var(--muted) }
+.fh-vehicles :is(input,select) { width: 100%; max-width: 100%; min-width: 0; font-size: 14px; color: var(--ink); min-height: 40px }
+.fh-vehicles .vh-facts { padding: 12px; background: var(--faint); align-items: start }
+.fh-vehicles .vh-history { border-left: 2px solid var(--line); padding-inline: 12px; margin-block: 12px }
+.fh-vehicles :is(.vh-review,.vh-hash) { margin-top: 16px }
+.fh-vehicles summary { cursor: pointer; padding-block: 10px; font-size: 13px; font-weight: 500 }
+.fh-vehicles .vh-project { border-block-start: 1px solid var(--line); padding-block: 4px }
+.fh-vehicles .vh-project > summary { font-size: 14px; font-weight: 600 }
+.fh-vehicles .vh-scroll { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain }
+.fh-vehicles .vh-scroll table { border-collapse: separate; border-spacing: 0; white-space: nowrap }
+.fh-vehicles .vh-scroll :is(th,td) { padding: 10px 12px; font-size: 13px; text-align: end }
+.fh-vehicles .vh-scroll tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: start;
+  white-space: normal;
+  min-width: 95px;
+  max-width: 175px;
+  border-right: 1px solid var(--line);
+}
+.fh-vehicles .vh-scroll th[scope=row] { background: var(--paper); font-weight: 500; color: var(--ink) }
+.fh-vehicles .vh-scroll sup { font-size: 10px; margin-inline-start: 3px; color: var(--accent) }
+.fh-vehicles :is(.vh-scroll,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+@container (max-width: 960px) {
+  .fh-vehicles .vh-master { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@container (max-width: 650px) {
+  .fh-vehicles :is(.vh-line,.vh-master,.vh-facts) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .fh-vehicles .vh-switch { gap: 6px }
+  .fh-vehicles .vh-bar { gap: 6px }
+  .fh-vehicles .vh-scroll :is(th,td) { padding: 9px 8px; font-size: 12px }
+  .fh-vehicles .vh-scroll tr > :first-child { max-width: 115px }
+  .fh-vehicles .vh-actions { margin-block: 6px }
+}
+@container (max-width: 340px) {
+  .fh-vehicles :is(.vh-line,.vh-grid,.vh-facts) { grid-template-columns: minmax(0,1fr) }
+}

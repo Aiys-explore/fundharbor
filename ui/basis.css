@@ -1,0 +1,108 @@
+.fh-basis {
+  min-width: 0;
+  margin-bottom: 12px;
+  border-block: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.fh-basis .basis-title, .fh-basis .basis-toolbar, .fh-basis .basis-overview, .fh-basis .basis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.fh-basis .basis-title {
+  width: 100%;
+  padding: 13px 0;
+  font-weight: 600;
+  gap: 6px 12px;
+}
+.fh-basis .basis-title::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-inline: 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.fh-basis .basis-title[aria-expanded=true]::before {transform: rotate(45deg)}
+.fh-basis .basis-toolbar {align-items: flex-end; margin: 2px 0 8px}
+.fh-basis .basis-toolbar .tabs {margin: 0; gap: 16px; flex-wrap: wrap}
+.fh-basis .basis-overview {
+  padding: 12px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fh-basis .basis-overview b {color: var(--ink)}
+.fh-basis .basis-overview .b {margin-left: auto}
+.fh-basis .table {
+  margin-block: 10px 16px;
+  max-height: 25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.fh-basis .table th {position: sticky; top: 0; z-index: 1}
+.fh-basis .table td, .fh-basis .table th {padding: 9px 10px; font-size: 13px}
+.fh-basis .basis-history {margin-top: 16px}
+.fh-basis .note {margin-block: 10px}
+.fh-basis .b {white-space: normal; margin-block: 0}
+.fh-basis summary {cursor: pointer; font-weight: 500}
+.fh-basis summary:focus-visible {outline: 2px solid var(--accent); outline-offset: 2px}
+
+.fh-basis fieldset {margin-top: 0}
+.fh-basis p {margin-block: 8px 10px; font-size: 13px}
+.fh-basis h3 {font-size: 14px; margin: 18px 0 6px}
+.fh-basis .table td:first-child {min-width: 8.25rem}
+.fh-basis .table td select {min-width: 11.5rem; max-width: 18rem}
+.fh-basis .table td select, .fh-basis .table td input {padding: 8px; font-size: 13px}
+.fh-basis .table td input.basis-ccy {width: 4rem; text-align: center}
+.fh-basis .table td input.basis-number {width: 8.5rem; text-align: right}
+.fh-basis .table td input:not(.basis-ccy,.basis-number) {min-width: 12rem}
+.fh-basis .table td :is(input,select):focus-visible {outline-offset: 1px}
+.fh-basis .basis-link {color: var(--accent); padding-block: 7px; text-decoration: underline; text-underline-offset: 3px}
+.fh-basis .basis-totals {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  background: var(--faint);
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin: -5px 0 12px;
+}
+.fh-basis .basis-totals b {margin-left: auto}
+.fh-basis .basis-diff {color: #9b3313; font-weight: 600}
+.fh-basis fieldset input[aria-invalid=true] {border-color: #ad411e}
+.fh-basis .basis-source {margin-block: 16px; grid-template-columns: minmax(12rem,1fr) minmax(0,2fr)}
+.fh-basis .basis-rates {grid-template-columns: repeat(auto-fill,minmax(min(11rem,100%),1fr))}
+.fh-basis .basis-preview {border-top: 1px solid var(--line)}
+.fh-basis .basis-actions {margin: 12px 0 20px}
+.fh-basis .basis-actions small {flex: 1 1 12rem}
+@media (max-width: 640px) {
+  .fh-basis .basis-title small {flex-basis: 100%; padding-left: 22px}
+  .fh-basis .basis-toolbar .tabs {flex-basis: 100%}
+  .fh-basis .basis-toolbar {gap: 12px}
+  .fh-basis .basis-overview .b, .fh-basis .basis-totals b {margin-left: 0}
+  .fh-basis .basis-source {grid-template-columns: minmax(0,1fr)}
+}
+
+.fh-basis .basis-import {margin-bottom: 12px}
+.fh-basis .basis-import summary {color: var(--accent); width: fit-content; font-size: 13px; padding: 5px 0}
+.fh-basis .basis-pastes {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(26rem,100%),1fr)); gap: 14px}
+.fh-basis .basis-paste {min-width: 0; margin-top: 12px}
+.fh-basis .basis-paste textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: 13px/1.6 Consolas, monospace;
+  color: var(--ink);
+  tab-size: 10;
+}
+.fh-basis .basis-paste .basis-actions {margin-block: 8px; gap: 8px}
+.fh-basis .basis-paste small.basis-diff {color: #9b3313}
+
+.fh-basis .basis-cost-summary {max-height: 12rem; overflow: auto; padding-top: 5px}
+.fh-basis .basis-pages {display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px}
+.fh-basis .basis-pages button {padding-block: 6px; color: var(--accent)}

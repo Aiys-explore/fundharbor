@@ -1,0 +1,37 @@
+[
+  {
+    "externalPct": 0,
+    "profit": 2920000,
+    "ownerProfit": 1940000,
+    "nciProfit": 980000,
+    "unrealized": 330000
+  },
+  {
+    "externalPct": 25,
+    "profit": 2945000,
+    "ownerProfit": 1955000,
+    "nciProfit": 990000,
+    "unrealized": 305000
+  },
+  {
+    "externalPct": 50,
+    "profit": 2970000,
+    "ownerProfit": 1970000,
+    "nciProfit": 1000000,
+    "unrealized": 280000
+  },
+  {
+    "externalPct": 75,
+    "profit": 2995000,
+    "ownerProfit": 1985000,
+    "nciProfit": 1010000,
+    "unrealized": 255000
+  },
+  {
+    "externalPct": 100,
+    "profit": 3020000,
+    "ownerProfit": 2000000,
+    "nciProfit": 1020000,
+    "unrealized": 230000
+  }
+]

@@ -1,0 +1,53 @@
+.bank-match {
+  margin-block: 18px 24px;
+  border-block: 1px solid var(--line);
+  min-width: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.bank-match .bm-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  padding-block: 16px;
+}
+.bank-match .bm-toggle small { font-weight: 400 }
+.bank-match .bm-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg) }
+.bank-match fieldset { border: 0; padding: 0 0 18px; margin: 0; min-width: 0 }
+.bank-match .bm-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 14px;
+}
+.bank-match .bm-file { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 6px }
+.bank-match .bm-file input { font-size: 13px }
+.bank-match .bm-caption { margin-block: 18px 10px; font-size: 13px }
+.bank-match .bm-record, .bank-match .bm-source { margin-bottom: 14px; overflow-wrap: anywhere }
+.bank-match .bm-record p { margin-block: 6px }
+.bank-match summary { cursor: pointer; font-size: 13px; color: var(--muted) }
+.bank-match .bm-scroll { min-width: 0; margin-block: 10px }
+.bank-match .bm-scroll .table { max-height: min(52dvh, 520px); overscroll-behavior: contain }
+.bank-match .bm-scroll th { position: sticky; top: 0 }
+.bank-match .bm-scroll td { font-size: 13px; padding: 10px 12px; max-width: 340px; white-space: normal; overflow-wrap: anywhere }
+.bank-match .bm-scroll td:first-child { min-width: 144px }
+.bank-match .bm-scroll td:nth-child(3), .bank-match .bm-scroll td:nth-child(4) { white-space: nowrap }
+.bank-match .bm-scroll select { width: clamp(180px, 22vw, 310px) }
+.bank-match .bm-scroll input:not([type=checkbox]) { width: 172px }
+.bank-match .tick input { flex: none }
+.bank-match [data-gap=true] { color: var(--accent); font-weight: 500 }
+.bank-match textarea { color: var(--ink) }
+@media (max-width: 720px) {
+  .bank-match .bm-caption, .bank-match .bm-file { gap: 8px }
+  .bank-match .bm-scroll td { padding: 9px }
+  .bank-match .bm-scroll td:first-child { min-width: 112px }
+}
+.bank-match .bm-scroll td.bm-money, .bank-match .bm-scroll small.bm-money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  width: max-content;
+  min-width: 6.5em;
+}

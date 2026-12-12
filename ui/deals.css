@@ -1,0 +1,96 @@
+/* Deal-by-deal Carry. Keep the existing operations layout and motion settings. */
+.deal-book,.deal-help{margin-block:18px;overflow-wrap:anywhere}
+.deal-book{border-block:1px solid var(--line);padding-block:16px}
+.deal-book h3{margin-bottom:4px}
+.deal-help{display:grid;gap:6px;font-size:13px;line-height:1.65;color:var(--muted)}
+.deal-help b{color:var(--ink);font-weight:500}
+
+.deal-editor,.deal-section{min-width:0;overflow-wrap:anywhere}
+.deal-editor{border-block:1px solid var(--line);padding-block:12px;display:grid;gap:8px}
+.deal-line,.deal-share{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px;flex-wrap:wrap}
+.deal-line+.deal-line,.deal-share+.deal-share,.deal-share+.deal-line{border-top:1px solid var(--faint)}
+.deal-line b,.deal-share input{font-variant-numeric:tabular-nums;font-weight:500}
+.deal-line h3{margin:0}
+.deal-share>span{flex:1 1 120px;min-width:0}
+.deal-share input{flex:0 1 156px;text-align:right}
+.deal-ok{color:var(--green)}
+
+.deal-tier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;padding-block:8px}
+.deal-tier .b{min-height:40px}
+.deal-schedule{padding-block:14px;overflow-wrap:anywhere}
+.deal-schedule small{margin-block:5px}
+.deal-steps{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:13px}
+.deal-steps span{border-left:2px solid var(--line);padding:3px 8px}
+.deal-steps b{color:var(--green);font-weight:500;margin-left:4px}
+@media(max-width:440px){.deal-tier{gap:6px}.deal-tier input{padding-inline:7px}.deal-tier .block{font-size:12px}}
+
+.deal-pools{margin-top:10px}
+.deal-pool,.deal-person{border-top:1px solid var(--faint)}
+.deal-pool>summary{cursor:pointer;padding:12px 0;font-size:13px;line-height:1.9;color:var(--muted);transition:color var(--speed)}
+.deal-pool>summary b{font-size:14px;color:var(--ink)}
+.deal-pool>summary:hover b,.deal-pool[open]>summary b{color:var(--accent)}
+.deal-pool[open]{padding-bottom:12px}
+.deal-person{padding:2px 0 8px}
+.deal-person .deal-line{font-size:13px;color:var(--muted);padding-bottom:0}
+.deal-person .deal-line b{color:var(--ink)}
+.deal-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:10px 16px;margin:12px 0}
+.deal-facts dt{color:var(--muted);font-size:12px;line-height:1.5}
+.deal-facts dd{margin:3px 0 0;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.deal-pool>div>.deal-facts{background:#f4f5f0;padding:14px 16px}
+.deal-pool .deal-person .deal-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));max-width:660px}
+
+.deal-rows{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.deal-member{border-top:1px solid var(--line);padding-block:6px 12px}
+.deal-member>.deal-line{padding-bottom:2px}
+.deal-member .deal-facts{margin-block:8px}
+.deal-bands{margin-block:10px;padding:4px 14px 9px;background:#f4f5f0;border-left:2px solid var(--green);font-size:13px}
+.deal-band{border-top:1px solid var(--line);padding-block:3px 7px}
+.deal-band .deal-line{padding-block:6px 1px}
+.deal-band .deal-line b{color:var(--green)}
+.deal-band .deal-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.deal-trace summary{cursor:pointer;color:var(--muted);font-size:13px}
+.deal-member .deal-trace{margin-block:10px}
+@media(max-width:500px){.deal-band .deal-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,117px),1fr))}.deal-bands{padding-inline:10px}}
+
+.deal-reference{display:block;min-width:105px;max-width:250px;white-space:normal;overflow-wrap:anywhere}
+
+.pair strong .hold-current{display:block;margin-block:4px;white-space:nowrap}
+@media(max-width:600px){
+ .hold-quote .table{position:relative}
+ .hold-quote .table table,.hold-quote .table tbody,.hold-quote .table tr{display:block;width:100%;min-width:0}
+ .hold-quote .table thead{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .hold-quote .table thead th{display:block;min-width:0;width:1px;padding:0;max-width:1px}
+ .hold-quote .table tbody td,.hold-quote .table tbody td:first-child,html[lang=en] .hold-quote .table tbody td:first-child{display:flex;align-items:baseline;min-width:0;width:100%;max-width:none;justify-content:space-between;column-gap:16px;text-align:right;padding:8px 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .hold-quote .table td:before{content:attr(data-label);text-align:left;color:var(--muted);font-size:12px;white-space:normal}
+ .hold-quote .table td:last-child{font-weight:650;color:var(--green);border-bottom:1px solid var(--ink)}
+}
+
+.ops .carry-review p{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0;max-width:94ch}
+.ops .carry-review p[role=status],.carry-review .table .risk{color:#a24c2a}
+.ops .carry-review h3{margin-top:22px}
+.carry-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));margin:18px 0}
+.carry-cards>div{display:grid;gap:6px;padding:14px;background:var(--paper,#f6f8f5);border-left:2px solid var(--green);min-width:0}
+.carry-cards b{font-size:clamp(16px,1.55vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.carry-review .table td:not(:first-child){font-variant-numeric:tabular-nums;text-align:right}
+.carry-review .table tr:last-child{font-weight:620}
+.carry-review details .table tr:last-child{font-weight:inherit}
+@media(max-width:600px){
+ .hold-book .table td:first-child>span,.carry-review .table td:first-child>span{overflow-wrap:anywhere;white-space:normal}
+ .carry-cards{grid-template-columns:1fr 1fr;gap:6px}
+ .carry-cards>div{padding:8px}
+}
+
+.ops :is(.award-book,.carry-review){border-top:1px solid var(--line);margin:0 0 3px;padding:0}
+.ops :is(.award-book,.carry-review)>summary,.ops .carry-review details>summary{padding:14px 24px 14px 2px;cursor:pointer;list-style:none;position:relative;line-height:1.6;font-weight:580;transition:color var(--speed)}
+.ops :is(.award-book,.carry-review) summary::-webkit-details-marker{display:none}
+.ops :is(.award-book,.carry-review)>summary:after,.ops .carry-review details>summary:after{content:"";position:absolute;top:calc(50% - 5px);right:7px;width:8px;height:8px;border-bottom:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);transition:transform var(--speed)}
+.ops :is(.award-book,.carry-review)[open]>summary:after,.ops .carry-review details[open]>summary:after{transform:translateY(4px) rotate(225deg)}
+.ops :is(.award-book,.carry-review)>summary:hover,.ops .carry-review details>summary:hover{color:var(--green)}
+.ops :is(.award-book,.carry-review)[open]>summary{color:var(--green);padding-bottom:10px}
+.ops :is(.award-book,.carry-review)[open]{padding-bottom:15px}
+.ops .carry-review .carry-cards>div:nth-child(n+3){border-color:var(--accent)}
+.ops .carry-review .table th:not(:first-child){text-align:right}
+@media (prefers-reduced-motion:no-preference){
+ .ops :is(.award-book,.carry-review)[open]>:not(summary){animation:award-in .18s ease-out}
+ @keyframes award-in{from{opacity:.15;transform:translateY(-3px)}to{opacity:1;transform:none}}
+}

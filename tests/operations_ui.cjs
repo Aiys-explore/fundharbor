@@ -1,0 +1,76 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs'),os=require('os'),assert=require('assert/strict'),path=require('path')
+const root=path.resolve(process.argv[2]||'.'),shots=path.resolve('.qa')
+fs.mkdirSync(shots,{recursive:true})
+const work=fs.mkdtempSync(path.join(shots,'FundHarbor 验收-'))
+const servers=[],errors=[],requests=new Set()
+async function start(demo){
+ const proc=spawn(path.join(root,'runtime/python.exe'),['-B','app/server.py','--headless','--data',work,...(demo?['--demo']:[])],{cwd:root,windowsHide:true})
+ servers.push(proc)
+ proc.stderr.on('data',s=>{errors.push(s.toString());console.error(s.toString().slice(0,700))})
+ proc.on('error',e=>errors.push(e.message))
+ return new Promise((res,rej)=>{proc.stdout.once('data',s=>res(s.toString().trim()));proc.once('exit',()=>rej(Error('Server exit')))})
+}
+async function main(){
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ const page=await browser.newPage({viewport:{width:1366,height:768},acceptDownloads:true})
+ page.setDefaultTimeout(6000)
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname==='127.0.0.1'||u.protocol==='blob:')return r.continue();requests.add(u.hostname);return r.abort()})
+ const role=(s)=>page.getByRole('button',{name:s,exact:true}),click=s=>role(s).last().click()
+ const fill=(n,v)=>page.locator('[name="'+n+'"]').fill(v),visible=s=>page.getByText(s,{exact:true}).first().waitFor({state:'visible'})
+ const shot=async name=>{await page.screenshot({path:path.join(shots,name+'.png'),animations:'disabled',fullPage:true})}
+ const close=async()=>{await click('Close');await page.locator('[role=dialog]').waitFor({state:'detached'})}
+ const sw=async name=>{await click('Switch profile');await page.locator('.ids button').filter({hasText:name}).click();await page.locator('[role=dialog]').waitFor({state:'detached'});await page.locator('.user b').filter({hasText:name}).waitFor({state:'attached'})}
+ const row=async(v,s)=>page.locator('tbody tr').filter({hasText:v}).getByRole('button',{name:s}).click()
+ const check=async (name,language=true)=>{
+   const w=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth])
+   assert(w[0]>=w[1],name+': '+w)
+   const cn=(await page.locator('body').innerText()).split('\n').filter(s=>s.trim()!=='中文'&&/[\u4e00-\u9fff]/.test(s))
+   if(language&&cn.length)throw Error(name+' '+cn.join(' / ').slice(0,200))
+ }
+ try{
+   await page.goto(await start(true))
+   await click('Switch to English')
+   await page.locator('.ids button').filter({hasText:'Maker 01'}).click()
+   await page.locator('.fundline select').selectOption({label:'Harbor I'})
+   await page.locator('h1').filter({hasText:'Harbor I'}).waitFor()
+   await click('Operations')
+   await visible('15,000,000.00')
+   await check('To do');await shot('ops-inbox')
+   const tab=async i=>page.locator('.op-tabs button').nth(i).click()
+   const choose=async (k,i=1)=>page.locator('[name="'+k+'"]').selectOption({index:i})
+   const send=async ()=>{await click('Preview');await click('Submit for review');await visible('Submitted for review');await page.locator('.op-log table').waitFor()}
+   const doc=async (id,day='2026-12-12')=>{await fill('number',id);await fill('ref','Test contract p. 42');await fill('day',day)}
+   await tab(1);await click('KYC and signing');await doc('KYC-UI-1')
+   await choose('interest');await fill('identity','ID1');await choose('clearance');await page.locator('[name=proof]').setInputFiles({name:'kyc.txt',mimeType:'text/plain',buffer:Buffer.from('controlled evidence')});await fill('signer','Chris');await fill('owners','Partner 1 > Beneficiary 1');await fill('suitability','checked');await fill('screening','checked');await fill('signed','2025-01-01');await fill('expires','2030-01-01')
+   await click('切换到中文');await shot('ops-kyc');assert.equal(await page.locator('[name=identity]').inputValue(),'ID1')
+   await click('Switch to English');await click('Preview');await visible(require('crypto').createHash('sha256').update('controlled evidence').digest('hex'));await click('Submit for review');await visible('Submitted for review');await page.locator('.op-log table').waitFor()
+   await tab(2);await check('projects');await shot('ops-projects');await click('Set up project')
+   await doc('IC-UI-1');for(const k of ['name','approval','contract','conditions','instrument'])await fill(k,'UI '+k)
+   await fill('limit','50000');await send()
+   await tab(3);await check('expenses');await shot('ops-fees');await click('Expense plan')
+   await doc('FEE-UI-1','2026-01-01');await fill('name','Management');await fill('vendor','Manager')
+   await fill('start','2026-01-01');await fill('end','2026-01-31');await choose('method',2);await fill('base','36500');await fill('rate','10');await fill('step','2026-01-11');await fill('rate2','20')
+   await click('Preview');await visible('520.00');await shot('ops-fee-preview');await click('Submit for review')
+   await page.locator('.op-log table').waitFor();await tab(4);await check('terms');await shot('ops-terms')
+   await click('Set terms');await doc('TERM-NEW');await choose('interest');await choose('gp');await fill('carry','20');await fill('hurdle','8')
+   await fill('premium','6');await fill('purpose','Equalization');await fill('beneficiary','LPs');await fill('start','2026-01-01');await fill('end','2026-04-01');await fill('base','1000000')
+   await click('Preview');await visible('14,794.52');await close()
+   await page.locator('.toast').waitFor({state:'detached'});await tab(5);await click('New distribution');await doc('D-UI-1','2026-01-01');await fill('amount','15000000');await click('Preview')
+   await visible('754,800.00');await visible('8,496,000.00');await visible('5,449,200.00');await visible('1,054,800.00')
+   await click('切换到中文');await shot('ops-dist');await click('Switch to English');await close()
+   await tab(6);await page.locator('.op-bar input[type=date]').fill('2026-01-01')
+   await visible('42.45%');await visible('50.00%');await check('performance')
+   await shot('ops-performance');await click('切换到中文');await shot('ops-perf-zh');await click('Switch to English')
+   const [download]=await Promise.all([page.waitForEvent('download'),click('Export Excel')]);await download.saveAs(path.join(shots,'Harbor-I.xlsx'))
+   await role('Cash flows').first().click();await page.locator('[role=dialog]').getByText('14,245,200.00',{exact:true}).waitFor({state:'visible'});await shot('ops-flows');await close()
+   await sw('Reviewer 02');await click('Operations');await row('KYC-UI-1','View');await click('Return')
+   await fill('note','Check control chain');await click('Confirm return');await visible('Decision saved')
+   await sw('Maker 01');await click('Operations');await row('KYC-UI-1','View');await visible('Check control chain')
+   await click('Correct and refile');assert.equal(await page.locator('[name=identity]').inputValue(),'ID1');await close()
+   assert.equal(requests.size,0);assert.deepEqual(errors,[])
+   console.log('PASS operating UI: KYC return/refile, new project, fee step, premium, distribution, XIRR, Excel, flow details')
+ }catch(e){console.log((await page.locator('body').innerText()).slice(-400));await shot('ops-failure');throw e}
+ finally{await browser.close()}
+}
+main().catch(e=>{console.error(String(e).replace(/#[\w-]{30,}/g,'#...'));process.exitCode=1}).finally(()=>{for(let s of servers)s.kill()})

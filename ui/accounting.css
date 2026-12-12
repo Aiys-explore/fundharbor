@@ -1,0 +1,30 @@
+.je-desk{margin:20px 0 24px;border-block:1px solid var(--line)}
+.je-head,.je-title,.je-head a,.je-inner .flex{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.je-head{justify-content:space-between;padding:15px 0}
+.je-title{font-weight:600;font-size:15px;color:var(--ink)}
+.je-title>svg:last-child{transition:transform var(--speed)}
+.je-title[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+.je-title small,.je-desk small,.je-evidence small{font-size:12px;color:var(--muted);font-weight:400}
+.je-head a{gap:5px;color:var(--accent);text-decoration:none;font-size:14px}
+.je-inner{padding:0 0 18px;animation:je-reveal .22s ease both}
+.je-inner>p,.je-inner fieldset>p{color:var(--muted);line-height:1.7;font-size:14px;margin:4px 0 18px}
+.je-desk .tabs{margin-block:18px 12px;flex-wrap:wrap}
+.je-desk fieldset,.je-batch{border:0;padding:0;min-width:0;margin:14px 0}
+.je-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px 20px;margin:12px 0}
+.je-desk label:not(.tick){font-size:13px;display:grid;gap:6px;color:var(--muted)}
+.je-desk label>input:not([type=checkbox]),.je-desk select{width:100%;min-width:0;background:white;border:1px solid var(--line);border-radius:7px;padding:10px;color:var(--ink)}
+.je-desk .tick{margin:10px 0;display:flex;gap:9px;align-items:center;font-size:14px}
+.je-desk .table .tick{margin:0}
+.je-batch{padding:20px;background:#f4f5f1;border-radius:12px}
+.je-scroll{max-height:414px;overflow:auto;margin-block:12px;overscroll-behavior:contain}
+.je-scroll>small,.je-evidence small{display:block;overflow-wrap:anywhere;margin-block:5px}
+.je-evidence{padding:14px 0;border-top:1px solid var(--line);margin-top:15px;min-width:0;overflow-wrap:anywhere}
+.je-evidence .je-hash{font:11px/1.4 Consolas,monospace}
+.je-evidence .table{margin-block:6px}.je-evidence p{font-size:13px}
+@keyframes je-reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.je-inner{animation:none}}
+@media(max-width:640px){.je-batch{padding:12px}.je-head{gap:10px}.je-title{gap:8px}.je-filter{grid-template-columns:minmax(0,1fr)}}
+.fin-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 16px}.fin-caption b{overflow-wrap:anywhere}.fin-layout{padding:10px 0 16px}.fin-layout summary{cursor:pointer;font-size:14px}.fin-layout[open] summary{margin-bottom:12px}.fin-preview{margin-bottom:18px;min-width:0}.fin-preview .je-hash{overflow-wrap:anywhere}.fin-layout .flex .flex{gap:6px;border:1px solid var(--line);padding-inline:10px;border-radius:8px}.fin-layout .flex{margin-block:10px}.fin-layout .flex .flex button{color:var(--accent);font-weight:bold}.fin-desk .stats b{font-size:clamp(16px,1.6vw,23px)}.fin-desk+.je-desk{border-top:0;margin-top:-24px}
+.delivery .table input{min-width:114px;width:100%;max-width:280px;padding:8px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:6px}.delivery .table td:nth-child(2) input{min-width:205px}.delivery .table td{padding-inline:6px}.delivery p{line-height:1.6;color:var(--muted);font-size:14px}.delivery label,.mail-preview,.delivery summary{overflow-wrap:anywhere}.delivery textarea{padding:9px;border-radius:8px;border:1px solid var(--line);width:100%}.delivery .fin-layout label{margin:12px 0}.mail-preview{border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}.mail-preview small{display:block;margin:5px 0}.je-desk+.delivery{border-top:0;margin-top:-24px}
+.team-view .linehead,.team-view .role-switch,.team-view .flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.team-view .linehead{justify-content:space-between;margin:14px 0}.team-view .role-switch select,.team-view .linehead select{max-width:100%;min-width:0;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:white}.team-view fieldset{min-width:0;margin:0;padding:0;border:0}.team-view p{line-height:1.7;font-size:14px;color:var(--muted)}.team-view details+.table{overflow-x:auto}.team-view .balance{padding-top:22px;border-top:1px solid var(--line)}.team-view .tick{margin:12px 0}.team-view .je-batch{overflow-wrap:anywhere}.team-view .je-batch form{margin-top:18px}.team-view .stats b{font-size:clamp(17px,1.6vw,23px)}
+@media(max-width:620px){.team-view .role-switch select,.team-view .linehead select{flex-basis:100%}.team-view .linehead .flex,.team-view .linehead h3{width:100%}.team-view .stats{grid-template-columns:minmax(0,1fr)}}
