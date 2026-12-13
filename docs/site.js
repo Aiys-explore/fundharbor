@@ -35,8 +35,8 @@ return `<section class="wrap lead">
 <h1>${t("一笔退出，<br>两种 <em>Carry</em>。","One exit.<br>Two <em>carry</em><br>figures.")}</h1>
 <p>${t("FundHarbor 是一套本地运行的私募基金运营工作台。从一笔 250 万元的退出款出发，查合同、看凭证、核对每位投资人的分配。","FundHarbor is a local workbench for private capital operations. Follow a CNY 2.5 million exit from fund terms and journal entries to each investor’s distribution.")}</p>
 <div class="actions"><a class="button primary" href="#examples">${t("动手算一笔","Try a calculation")} <span>↓</span></a><a class="textlink" href="#run">${t("在 Windows 运行","Run on Windows")} ↗</a></div></div>
-<a class="feature" href="${internal('watch.html')}" aria-label="${t('播放 4 分 28 秒介绍片','Play the four minute walkthrough')}">
-<div class="topline"><span>KEEL　 /　 CNY</span><span>04:28</span></div><div class="film-title">${t("同一笔退出，差了多少？","How far apart are they?")}</div>
+<a class="feature" href="${internal('watch.html')}" aria-label="${t('播放 3 分 43 秒介绍片','Play the 3 minute 43 second walkthrough')}">
+<div class="topline"><span>KEEL　 /　 CNY</span><span>03:43</span></div><div class="film-title">${t("同一笔退出，差了多少？","How far apart are they?")}</div>
 <div class="headline">166,500</div>
 <div class="chips"><div>${t("逐项目","Deal-by-deal")} <strong>247,500</strong></div><div>${t("整基金比较","Fund comparator")} <strong>81,000</strong></div></div>${Wave()}<div class="play"><span>▶</span>${t("观看实机演示","Watch the walkthrough")}</div></a></section>
 <section class="wrap strip"><span>Windows x64</span><span>${t("本机数据","Local storage")}</span><span>${t("中文与英文","English + 中文")}</span><span>${t("虚构基金样例","Fictional funds")}</span><span>AGPL-3.0-only</span></section>
@@ -120,7 +120,7 @@ function last(){
  return `<section id="product" class="wrap product"><span class="eyebrow">03　 /　 ${t("实机界面","SCREEN TOUR")}</span>
  <h2>${t("沿着一笔业务，查到最后一封通知。","From the first transaction to the last notice.")}</h2>
  <div class="panels">${panels().map(([name],i)=>`<button class="ptab" type="button" data-panel="${i}">${name}</button>`).join('')}</div>
- <div id="focus"></div><div class="links"><a href="${internal('watch.html')}">${t("观看完整演示","Watch the film")}　04:28 ↗</a>
+ <div id="focus"></div><div class="links"><a href="${internal('watch.html')}">${t("观看完整演示","Watch the film")}　03:43 ↗</a>
  <a href="${root}/blob/main/guides/walkthrough.md">${t("跟做教程","Walkthrough")} ↗</a></div>
  </section>
  <div id="run" class="setup"><section class="wrap"><div>
@@ -145,28 +145,28 @@ function bind(){
 }
 const chapters=[
  [0,"一笔退出与调研","An exit and a survey"],
- [37.64,"本机启动与角色","Local setup and roles"],
- [68,"KYC、缴款与收款","KYC, calls and receipts"],
- [90.97,"会计、投资与费用","Journals and investments"],
- [111.3,"逐项目与多档 Carry","Marginal carry tiers"],
- [154.47,"分配与回拨复核","Distribution review"],
- [185.7,"三层合并与抵销","Group eliminations"],
- [223.14,"报告与文件分发","Reports and delivery"],
- [246.07,"边界与运行入口","Limits and setup"]];
+ [39.1,"本机启动与角色","Local setup and roles"],
+ [57.8,"KYC、缴款与收款","KYC, calls and receipts"],
+ [76.43,"会计、投资与费用","Journals and investments"],
+ [94,"逐项目与多档 Carry","Marginal carry tiers"],
+ [128.83,"分配与回拨复核","Distribution review"],
+ [153.9,"三层合并与抵销","Group eliminations"],
+ [184.77,"报告与文件分发","Reports and delivery"],
+ [202.8,"边界与运行入口","Limits and setup"]];
 function player(pos,play,chosen){
  const template=document.createElement('template');
- template.innerHTML=`<section class="wrap film"><span class="eyebrow">FUNDHARBOR　 /　 04:28　 /　 1080P</span><h1>${t("从退出款到投资人通知","From exit proceeds to investor notices")}</h1>
+ template.innerHTML=`<section class="wrap film"><span class="eyebrow">FUNDHARBOR　 /　 V2　 /　 03:43　 /　 1080P</span><h1>${t("从退出款到投资人通知","From exit proceeds to investor notices")}</h1>
  <div class="theater"><div>
  <video preload="metadata" playsinline controls poster="media/cover.jpg" aria-label="${t("FundHarbor 实机演示","FundHarbor walkthrough")}">
- <source src="media/FundHarbor.mp4" type="video/mp4">
- <track kind="subtitles" label="中文" srclang="zh" src="media/FundHarbor.zh.vtt">
- <track kind="subtitles" label="English" srclang="en" src="media/FundHarbor.en.vtt">
+ <source src="media/FundHarbor.mp4?v=film2" type="video/mp4">
+ <track kind="subtitles" label="中文" srclang="zh" src="media/FundHarbor.zh.vtt?v=film2">
+ <track kind="subtitles" label="English" srclang="en" src="media/FundHarbor.en.vtt?v=film2">
  </video>
  <div class="track"><span>${t("字幕","Subtitles")}</span><button data-lang="zh">中文</button><button data-lang="en">English</button><button data-lang="off">${t("关","Off")}</button>
- <a href="media/FundHarbor.mp4" download>${t("下载视频","Save MP4")} ↓</a></div></div>
+ <a href="${release}FundHarbor-v0.9.0-film2.mp4" download>${t("下载双语字幕版","Save captioned MP4")} ↓</a></div></div>
  <div class="chapter-list">${chapters.map(([sec,c,e])=>`<button type="button" data-time="${sec}"><span>${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}</span> ${t(c,e)}</button>`).join('')}</div></div>
  <p>${t("中文合成旁白，真实软件界面，虚构演示数据。选择章节可跳转。","Mandarin synthetic narration, actual application screens and fictional data. Select a chapter to jump.")}</p>
- <div class="links"><a href="${internal('./','#examples')}">${t("动手验算","Try the cases")} ↗</a><a href="${root}/blob/main/guides/film.md">${t("双语文字稿与来源","Bilingual transcript and sources")} ↗</a><a href="${release}FundHarbor-v0.9.0-zh.mp4">${t("内嵌中文字幕版","Chinese hard-subbed MP4")} ↓</a></div>
+ <div class="links"><a href="${internal('./','#examples')}">${t("动手验算","Try the cases")} ↗</a><a href="${root}/blob/main/guides/film.md">${t("双语文字稿与来源","Bilingual transcript and sources")} ↗</a><a href="${release}FundHarbor-v0.9.0-film2-zh.mp4">${t("内嵌中文字幕版","Chinese hard-subbed MP4")} ↓</a></div>
  </section>`;
  const prior=q("video");
  if(prior){
@@ -189,7 +189,7 @@ function player(pos,play,chosen){
  const sync=()=>{const mode=Array.from(v.textTracks).find(x=>x.mode==="showing")?.language||"off";all('[data-lang]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===mode))};
  const track=lang=>{for(const tr of v.textTracks)tr.mode=tr.language===lang?'showing':'disabled';sync()};
  const current=()=>{const i=Math.max(0,chapters.filter(c=>v.currentTime>=c[0]-.025).length-1);all('[data-time]').forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'))};
- const jump=(p,go)=>{if(p>=0&&p<268.17)v.currentTime=p;if(go)v.play().catch(()=>{});current()};
+ const jump=(p,go)=>{if(p>=0&&p<223.47)v.currentTime=p;if(go)v.play().catch(()=>{});current()};
  all('[data-lang]').forEach(b=>b.onclick=()=>track(b.dataset.lang));
  all('[data-time]').forEach(b=>b.onclick=()=>{
   jump(Number(b.dataset.time),true);

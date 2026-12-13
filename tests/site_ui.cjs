@@ -70,21 +70,22 @@ async function run(){
     assert.equal(await button.getAttribute('aria-pressed'),'true');
    }
    await page.goto(base+'watch.html?lang='+lang,{waitUntil:'domcontentloaded',timeout:45000});
-   await page.waitForFunction(()=>document.querySelector('video')?.duration>268,null,{timeout:45000});
+   await page.waitForFunction(()=>Math.abs(document.querySelector('video')?.duration-6704/30)<0.05,null,{timeout:45000});
    await page.waitForFunction(lang=>Array.from(document.querySelector('video').textTracks).some(x=>x.language===lang&&x.mode==='showing'&&x.cues?.length>=48),lang,{timeout:45000});
    await page.setViewportSize({width:390,height:844});
-   await at('[data-time="246.07"]').click();
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>246.1&&v.readyState>=2});
+   assert.deepEqual(await at('[data-time]').evaluateAll(els=>els.map(x=>Number(x.dataset.time))),[0.0, 39.1, 57.8, 76.43, 94.0, 128.83, 153.9, 184.77, 202.8]);
+   await at('[data-time="202.8"]').click();
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>202.9&&v.readyState>=2});
    assert(await at('video').evaluate(v=>v.getBoundingClientRect().top>=0&&v.getBoundingClientRect().bottom<=innerHeight));
-   await at('[data-time="111.3"]').click();
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>111.4&&v.readyState>=2},null,{timeout:45000});
+   await at('[data-time="94"]').click();
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>94.1&&v.readyState>=2},null,{timeout:45000});
    await at('video').evaluate(v=>v.pause());
    await at('[data-lang="off"]').click();
    assert.equal(await at('video').evaluate(v=>Array.from(v.textTracks).filter(t=>t.mode==='showing').length),0);
    await at('[data-lang="'+lang+'"]').click();
    const before=await at('video').elementHandle();
    await at('#language').click();
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>111&&v.paused&&v.readyState>=2},null,{timeout:45000});
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>93.9&&v.paused&&v.readyState>=2},null,{timeout:45000});
    await at('#language').click();
    assert.equal(await before.evaluate(v=>v===document.querySelector('video')),true);
    await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.readyState>=3});

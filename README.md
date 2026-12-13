@@ -2,13 +2,13 @@
 
 **A local workbench for private capital operations, from investor onboarding to the last distribution notice.**
 
-[简体中文](README.zh-CN.md) · [Interactive examples](https://aiys-explore.github.io/fundharbor/?lang=en#examples) · [Watch the film · 04:28](https://aiys-explore.github.io/fundharbor/watch.html?lang=en) · [Download v0.9.0](https://github.com/Aiys-explore/fundharbor/releases/tag/v0.9.0)
+[简体中文](README.zh-CN.md) · [Interactive examples](https://aiys-explore.github.io/fundharbor/?lang=en#examples) · [Watch the film · 03:43](https://aiys-explore.github.io/fundharbor/watch.html?lang=en&v=film2) · [Download v0.9.0](https://github.com/Aiys-explore/fundharbor/releases/tag/v0.9.0)
 
 A fund sells an investment for CNY 2.5 million. One schedule says **247,500** of carry. Another says **81,000**. Both add up. What would you check before signing?
 
 Open the [Keel example](https://aiys-explore.github.io/fundharbor/?lang=en#keel). Change the proceeds by one yuan at the first marginal tier cap. Then follow the accrual, the three allocations and the cash actually paid. The CNY 166,500 difference is a review item. In this fictional case no carry has yet been paid.
 
-[![English workspace for Example Growth II with outstanding calls, review tasks and fund operations](docs/media/board.png)](https://aiys-explore.github.io/fundharbor/watch.html?lang=en)
+[![English workspace for Example Growth II with outstanding calls, review tasks and fund operations](docs/media/board.png)](https://aiys-explore.github.io/fundharbor/watch.html?lang=en&v=film2)
 
 ## First run on Windows x64
 
