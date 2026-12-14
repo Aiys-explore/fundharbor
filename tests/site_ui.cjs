@@ -74,6 +74,9 @@ async function run(){
    await at('.feature').click();
    await page.waitForFunction(()=>Math.abs(document.querySelector('video')?.duration-114)<0.05,null,{timeout:45000});
    await page.waitForFunction(lang=>Array.from(document.querySelector('video').textTracks).some(x=>x.language===lang&&x.mode==='showing'&&x.cues?.length===(lang==='zh'?30:26)),lang,{timeout:45000});
+   await page.waitForFunction(()=>[...document.querySelectorAll('video track')].every(el=>
+    el.readyState===2&&el.track.cues?.length===(el.srclang==='zh'?30:26)
+   ),null,{timeout:45000});
    assert.equal(await at('video source').getAttribute('src'),'media/film3/FundHarbor.mp4');
    assert.equal(await at('.track a').getAttribute('href'),'media/film3/FundHarbor.mp4');
    assert.equal(await at('.links a[download]').getAttribute('href'),'media/film3/FundHarbor-zh.mp4');

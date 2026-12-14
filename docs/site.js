@@ -202,9 +202,12 @@ function player(pos,play,chosen){
  const v=q("video");
  const sync=()=>{const active=Array.from(v.textTracks).find(x=>x.mode==="showing")?.language;const mode=({zho:"zh",eng:"en"})[active]||active||"off";all('[data-lang]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===mode))};
  // Prefer the two WebVTT tracks even when the browser exposes MP4 text tracks.
+ const captions=new Set([...v.querySelectorAll('track')].map(el=>el.track));
  const track=lang=>{
-  const requested=v.querySelector('track[srclang="'+lang+'"]')?.track;
-  for(const tr of v.textTracks)tr.mode=tr===requested?'showing':'disabled';
+  // Load both small VTT files up front so a language switch need not wait for a request.
+  for(const tr of v.textTracks){
+   tr.mode=!captions.has(tr)?'disabled':tr.language===lang?'showing':'hidden';
+  }
   sync();
  };
  const current=()=>{const i=Math.max(0,chapters.filter(c=>v.currentTime>=c[0]-.025).length-1);all('[data-time]').forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'))};
