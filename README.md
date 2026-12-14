@@ -2,13 +2,13 @@
 
 **A local workbench for private capital operations, from investor onboarding to the last distribution notice.**
 
-[简体中文](README.zh-CN.md) · [Interactive examples](https://aiys-explore.github.io/fundharbor/?lang=en#examples) · [Watch the film · 03:43](https://aiys-explore.github.io/fundharbor/watch.html?lang=en&v=film2) · [Download v0.9.0](https://github.com/Aiys-explore/fundharbor/releases/tag/v0.9.0)
+[简体中文](README.zh-CN.md) · [Interactive examples](https://aiys-explore.github.io/fundharbor/?lang=en#examples) · [Watch the film · 01:54](https://aiys-explore.github.io/fundharbor/watch.html?lang=en&v=film3) · [Download v0.9.0](https://github.com/Aiys-explore/fundharbor/releases/tag/v0.9.0)
 
 A fund sells an investment for CNY 2.5 million. One schedule says **247,500** of carry. Another says **81,000**. Both add up. What would you check before signing?
 
 Open the [Keel example](https://aiys-explore.github.io/fundharbor/?lang=en#keel). Change the proceeds by one yuan at the first marginal tier cap. Then follow the accrual, the three allocations and the cash actually paid. The CNY 166,500 difference is a review item. In this fictional case no carry has yet been paid.
 
-[![English workspace for Example Growth II with outstanding calls, review tasks and fund operations](docs/media/board.png)](https://aiys-explore.github.io/fundharbor/watch.html?lang=en&v=film2)
+[![English workspace for Example Growth II with outstanding calls, review tasks and fund operations](docs/media/board.png)](https://aiys-explore.github.io/fundharbor/watch.html?lang=en&v=film3)
 
 ## First run on Windows x64
 
@@ -61,6 +61,6 @@ This is a **development release** with fictional data. Use it for evaluation and
 
 ## Build, verify and contribute
 
-The repository includes editable Python, JSX, CSS, JE replay sources, document templates, prebuilt browser assets and synthetic tests. See [architecture](guides/architecture.md), [build instructions](guides/build.md), [test scope](guides/verification.md), [film transcript](guides/film.md) and [contributing](CONTRIBUTING.md). Please use fictional reproductions in issues.
+The repository includes editable Python, JSX, CSS, JE replay sources, document templates, prebuilt browser assets and synthetic tests. See [architecture](guides/architecture.md), [build instructions](guides/build.md), [test scope](guides/verification.md), [film transcript](guides/film3.md) and [contributing](CONTRIBUTING.md). Please use fictional reproductions in issues.
 
 FundHarbor original code is licensed under **AGPL-3.0-only**. See the [license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for included components and separately installed dependencies.

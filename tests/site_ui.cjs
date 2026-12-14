@@ -69,23 +69,33 @@ async function run(){
     await button.click();await at('#focus img').evaluate(e=>e.decode());
     assert.equal(await button.getAttribute('aria-pressed'),'true');
    }
-   await page.goto(base+'watch.html?lang='+lang,{waitUntil:'domcontentloaded',timeout:45000});
-   await page.waitForFunction(()=>Math.abs(document.querySelector('video')?.duration-6704/30)<0.05,null,{timeout:45000});
-   await page.waitForFunction(lang=>Array.from(document.querySelector('video').textTracks).some(x=>x.language===lang&&x.mode==='showing'&&x.cues?.length>=48),lang,{timeout:45000});
+   assert.equal(await at('.feature').getAttribute('href'),'watch.html?lang='+lang+'&v=film3');
+   assert(await at('.feature').innerText().then(x=>x.includes('01:54')));
+   await at('.feature').click();
+   await page.waitForFunction(()=>Math.abs(document.querySelector('video')?.duration-114)<0.05,null,{timeout:45000});
+   await page.waitForFunction(lang=>Array.from(document.querySelector('video').textTracks).some(x=>x.language===lang&&x.mode==='showing'&&x.cues?.length===(lang==='zh'?30:26)),lang,{timeout:45000});
+   assert.equal(await at('video source').getAttribute('src'),'media/film3/FundHarbor.mp4');
+   assert.equal(await at('.track a').getAttribute('href'),'media/film3/FundHarbor.mp4');
+   assert.equal(await at('.links a[download]').getAttribute('href'),'media/film3/FundHarbor-zh.mp4');
    await page.setViewportSize({width:390,height:844});
-   assert.deepEqual(await at('[data-time]').evaluateAll(els=>els.map(x=>Number(x.dataset.time))),[0.0, 39.1, 57.8, 76.43, 94.0, 128.83, 153.9, 184.77, 202.8]);
-   await at('[data-time="202.8"]').click();
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>202.9&&v.readyState>=2});
-   assert(await at('video').evaluate(v=>v.getBoundingClientRect().top>=0&&v.getBoundingClientRect().bottom<=innerHeight));
-   await at('[data-time="94"]').click();
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>94.1&&v.readyState>=2},null,{timeout:45000});
+   const times=[0,5,20,32,48,60.5,66,82,100,109.5];
+   assert.deepEqual(await at('[data-time]').evaluateAll(els=>els.map(x=>Number(x.dataset.time))),times);
+   for (const start of [...times,82]){
+    await at('[data-time="'+start+'"]').click();
+    await page.waitForFunction(start=>{
+     const v=document.querySelector('video');
+     return v.currentTime>start+.06&&v.currentTime<start+2&&v.readyState>=2&&!v.seeking&&
+       Number(document.querySelector('[data-time][aria-current=true]')?.dataset.time)===start;
+    },start,{timeout:45000});
+    assert(await at('video').evaluate(v=>v.getBoundingClientRect().top>=0&&v.getBoundingClientRect().bottom<=innerHeight));
+   }
    await at('video').evaluate(v=>v.pause());
    await at('[data-lang="off"]').click();
    assert.equal(await at('video').evaluate(v=>Array.from(v.textTracks).filter(t=>t.mode==='showing').length),0);
    await at('[data-lang="'+lang+'"]').click();
    const before=await at('video').elementHandle();
    await at('#language').click();
-   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>93.9&&v.paused&&v.readyState>=2},null,{timeout:45000});
+   await page.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>81.9&&v.currentTime<88&&v.paused&&v.readyState>=2},null,{timeout:45000});
    await at('#language').click();
    assert.equal(await before.evaluate(v=>v===document.querySelector('video')),true);
    await page.waitForFunction(()=>{const v=document.querySelector('video');return !v.seeking&&v.readyState>=3});
@@ -94,6 +104,10 @@ async function run(){
     await page.evaluate(()=>scrollTo(0,0));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await snap(lang+'-player-'+width);
    }
+   await at('.edition').click();
+   await page.waitForFunction(()=>Math.abs(document.querySelector('video')?.duration-6704/30)<0.05,null,{timeout:45000});
+   assert.equal(await at('[data-time]').count(),9);
+   assert.equal(await at('.edition').getAttribute('href'),'watch.html?lang='+lang+'&v=film3');
    console.log(lang,'PASS responsive layout, cash and consolidation, language switch, screens, player, chapters and captions');
   }
   assert.deepEqual(errors,[]);

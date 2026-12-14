@@ -161,3 +161,13 @@ video::cue{background:#0b191ed9;color:white;font:600 1em var(--body)}
 }
 @media(max-width:375px){.choices{gap:8px}.git{font-size:13px}.brand{font-size:20px}nav{font-size:12.5px}.ticks .small{padding:4px 5px}.header{gap:7px}.ticks .small{font-size:12px}.ticks{flex-wrap:wrap}.number input{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* The cover and the player use the same uncropped 16:9 frame. */
+.feature.reel{min-height:0;align-self:center;padding:0;gap:0;background:#071f20}
+.reel .topline{padding:19px 6%;border-color:#24413d;font-size:clamp(11px,1.2vw,14px)}
+.reel .poster{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.reel .play{padding:17px 6%;border-top:1px solid #24413d;line-height:1.35}
+.reel .play span{flex:none;background:#ff8251}
+.reel:hover .play span{background:white}
+.film .links{flex-wrap:wrap}
+@media (max-width:520px){.reel .play{font-size:15px;padding-block:13px}.reel .topline{padding-block:13px}}

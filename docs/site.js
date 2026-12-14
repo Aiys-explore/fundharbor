@@ -8,10 +8,14 @@ const q = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const watch = document.body.dataset.page === "watch";
 const url = new URL(location.href);
+const legacy = watch && url.searchParams.get("v")==="film2";
+const media = legacy ? "media/" : "media/film3/";
+const suffix = legacy ? "?v=film2" : "";
+const runtime = legacy ? 6704/30 : 114;
 let en = url.searchParams.get('lang') === 'en';
 if (!url.searchParams.has('lang')) try { en = localStorage.getItem("fh-guide-lang")==="en" } catch {}
 const t = (cn,eng) => en ? eng : cn;
-const internal = (file,hash="") => file+"?lang="+t("zh","en")+hash;
+const internal = (file,hash="") => file+"?lang="+t("zh","en")+(file==="watch.html"?"&v=film3":"")+hash;
 const cash = cents => (cents/100).toLocaleString("en-US",{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2});
 const yuan = num => num.toLocaleString("en-US");
 const sources = {"IFRS":"https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/","AASB":"https://standards.aasb.gov.au/aasb-10-nov-2024-0","ILPA":"https://ilpa.org/resources-tools/resource-library/ilpa-reporting-template-v-2-0/","CALL":"https://ilpa.org/resources-tools/resource-library/ilpa-capital-call-distribution-template-v-2-0/","CSC":"https://www.cscglobal.com/service/press/nearly-nine-in-ten-private-capital-data-validation/","SEC":"https://www.sec.gov/files/Private%20Fund%20Risk%20Alert.pdf","AGPL":"https://opensource.org/license/agpl-3-0","ILPA2":"https://ilpa.org/industry-guidance/templates-standards-model-documents/model-lpa/","WATER":"https://ilpa.org/wp-content/uploads/2020/07/ILPA-Model-Limited-Parnership-Agreement-Deal-By-Deal.pdf","WEBSITE":"https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages","FR":"https://artifex.com/licensing/"};
@@ -19,7 +23,6 @@ const guide = () => root+"/blob/main/"+t("README.zh-CN.md","README.md");
 let amount=2500000, sold=0, panel=0;
 const id = s => document.getElementById(s);
 const Git = () => `<a class="button primary" href="${release}FundHarbor-v0.9.0-source.zip">${t("下载源码包","Download source ZIP")} <span>↓</span></a>`;
-const Wave = () => `<svg class="wakes" viewBox="0 0 820 250" aria-hidden="true" preserveAspectRatio="none">${Array.from({length:15},(_,i)=>`<path d="M-20 ${140+8*i} C220 ${260+i*7} 380 ${-48+i*9} 570 ${81+i*10} S780 ${115+i*11} 870 ${12+i*11}" stroke="${i===1?'#ff7a4c':'#386358'}" fill="none" stroke-width="${i===1?2.2:1}"/>`).join("")}</svg>`;
 function header() {
  document.documentElement.lang=en?"en":"zh-CN";
  document.title="FundHarbor · "+(watch?t("产品演示","Walkthrough"):t("私募基金运营工作台","Private capital operations"));
@@ -35,10 +38,10 @@ return `<section class="wrap lead">
 <h1>${t("一笔退出，<br>两种 <em>Carry</em>。","One exit.<br>Two <em>carry</em><br>figures.")}</h1>
 <p>${t("FundHarbor 是一套本地运行的私募基金运营工作台。从一笔 250 万元的退出款出发，查合同、看凭证、核对每位投资人的分配。","FundHarbor is a local workbench for private capital operations. Follow a CNY 2.5 million exit from fund terms and journal entries to each investor’s distribution.")}</p>
 <div class="actions"><a class="button primary" href="#examples">${t("动手算一笔","Try a calculation")} <span>↓</span></a><a class="textlink" href="#run">${t("在 Windows 运行","Run on Windows")} ↗</a></div></div>
-<a class="feature" href="${internal('watch.html')}" aria-label="${t('播放 3 分 43 秒介绍片','Play the 3 minute 43 second walkthrough')}">
-<div class="topline"><span>KEEL　 /　 CNY</span><span>03:43</span></div><div class="film-title">${t("同一笔退出，差了多少？","How far apart are they?")}</div>
-<div class="headline">166,500</div>
-<div class="chips"><div>${t("逐项目","Deal-by-deal")} <strong>247,500</strong></div><div>${t("整基金比较","Fund comparator")} <strong>81,000</strong></div></div>${Wave()}<div class="play"><span>▶</span>${t("观看实机演示","Watch the walkthrough")}</div></a></section>
+<a class="feature reel" href="${internal('watch.html')}" aria-label="${t('播放 1 分 54 秒操作演示','Play the 1 minute 54 second walkthrough')}">
+<div class="topline"><span>FUNDHARBOR　 /　 V3</span><span>01:54</span></div>
+<img class="poster" src="media/film3/poster.jpg" width="1920" height="1080" alt="">
+<div class="play"><span aria-hidden="true">▶</span>${t("观看募投管退实操","Watch the fund workflow")}</div></a></section>
 <section class="wrap strip"><span>Windows x64</span><span>${t("本机数据","Local storage")}</span><span>${t("中文与英文","English + 中文")}</span><span>${t("虚构基金样例","Fictional funds")}</span><span>AGPL-3.0-only</span></section>
 <section class="wrap research"><div><span class="eyebrow">01　 /　 ${t("调研","FIELD NOTES")}</span><h2>${t("两张表都平，<br>还要核对什么？","Both sheets balance.<br>What still needs checking?")}</h2></div>
 <div class="why"><p>${t("CSC 对 300 多名私募资本 GP 的调研中，88% 的受访 GP 表示，财务与运营团队将 11% 至 50% 的时间用来核验、对账、重算或重做行政管理人的交付结果。","In a CSC survey of more than 300 private capital GPs, 88% said finance and operations staff spent 11–50% of their time checking, reconciling, recalculating or recreating administrator outputs.")}</p>
@@ -120,7 +123,7 @@ function last(){
  return `<section id="product" class="wrap product"><span class="eyebrow">03　 /　 ${t("实机界面","SCREEN TOUR")}</span>
  <h2>${t("沿着一笔业务，查到最后一封通知。","From the first transaction to the last notice.")}</h2>
  <div class="panels">${panels().map(([name],i)=>`<button class="ptab" type="button" data-panel="${i}">${name}</button>`).join('')}</div>
- <div id="focus"></div><div class="links"><a href="${internal('watch.html')}">${t("观看完整演示","Watch the film")}　03:43 ↗</a>
+ <div id="focus"></div><div class="links"><a href="${internal('watch.html')}">${t("观看完整演示","Watch the film")}　01:54 ↗</a>
  <a href="${root}/blob/main/guides/walkthrough.md">${t("跟做教程","Walkthrough")} ↗</a></div>
  </section>
  <div id="run" class="setup"><section class="wrap"><div>
@@ -143,7 +146,7 @@ function bind(){
  all('.ptab').forEach(b=>b.onclick=()=>{panel=Number(b.dataset.panel);showPanel()});
  drawKeel();drawQuay();showPanel();
 }
-const chapters=[
+const chapters=legacy?[
  [0,"一笔退出与调研","An exit and a survey"],
  [39.1,"本机启动与角色","Local setup and roles"],
  [57.8,"KYC、缴款与收款","KYC, calls and receipts"],
@@ -152,21 +155,32 @@ const chapters=[
  [128.83,"分配与回拨复核","Distribution review"],
  [153.9,"三层合并与抵销","Group eliminations"],
  [184.77,"报告与文件分发","Reports and delivery"],
- [202.8,"边界与运行入口","Limits and setup"]];
+ [202.8,"边界与运行入口","Limits and setup"]]:[
+ [0,"基金概览","Overview"],
+ [5,"募 · KYC 与缴款","Raise · KYC and calls"],
+ [20,"通知与邮件草稿","Notices and drafts"],
+ [32,"投 · 交割与复核","Invest · Closing and review"],
+ [48,"管 · 估值与费用","Manage · Valuation and fees"],
+ [60.5,"总账与凭证","Ledger and journals"],
+ [66,"退 · 处置与回报","Exit · Proceeds and returns"],
+ [82,"逐项目 Carry","Deal-by-deal carry"],
+ [100,"收益分配","Distributions"],
+ [109.5,"开源项目","Source and examples"]];
 function player(pos,play,chosen){
  const template=document.createElement('template');
- template.innerHTML=`<section class="wrap film"><span class="eyebrow">FUNDHARBOR　 /　 V2　 /　 03:43　 /　 1080P</span><h1>${t("从退出款到投资人通知","From exit proceeds to investor notices")}</h1>
+ template.innerHTML=`<section class="wrap film"><span class="eyebrow">FUNDHARBOR　 /　 ${legacy?"V2　 /　 03:43":"V3　 /　 01:54"}　 /　 1080P</span><h1>${legacy?t("从退出款到投资人通知","From exit proceeds to investor notices"):t("从首次缴款到退出分配","From capital call to distribution")}</h1>
  <div class="theater"><div>
- <video preload="metadata" playsinline controls poster="media/cover.jpg" aria-label="${t("FundHarbor 实机演示","FundHarbor walkthrough")}">
- <source src="media/FundHarbor.mp4?v=film2" type="video/mp4">
- <track kind="subtitles" label="中文" srclang="zh" src="media/FundHarbor.zh.vtt?v=film2">
- <track kind="subtitles" label="English" srclang="en" src="media/FundHarbor.en.vtt?v=film2">
+ <video preload="metadata" playsinline controls poster="${legacy?'media/cover.jpg':'media/film3/poster.jpg'}" aria-label="${t("FundHarbor 实机演示","FundHarbor walkthrough")}">
+ <source src="${media}FundHarbor.mp4${suffix}" type="video/mp4">
+ <track kind="subtitles" label="中文" srclang="zh" src="${media}${legacy?"FundHarbor.":""}zh.vtt${suffix}">
+ <track kind="subtitles" label="English" srclang="en" src="${media}${legacy?"FundHarbor.":""}en.vtt${suffix}">
  </video>
  <div class="track"><span>${t("字幕","Subtitles")}</span><button data-lang="zh">中文</button><button data-lang="en">English</button><button data-lang="off">${t("关","Off")}</button>
- <a href="${release}FundHarbor-v0.9.0-film2.mp4" download>${t("下载双语字幕版","Save captioned MP4")} ↓</a></div></div>
+ <a href="${legacy?release+"FundHarbor-v0.9.0-film2.mp4":media+"FundHarbor.mp4"}" download>${t("下载双语字幕版","Save captioned MP4")} ↓</a></div></div>
  <div class="chapter-list">${chapters.map(([sec,c,e])=>`<button type="button" data-time="${sec}"><span>${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}</span> ${t(c,e)}</button>`).join('')}</div></div>
  <p>${t("中文合成旁白，真实软件界面，虚构演示数据。选择章节可跳转。","Mandarin synthetic narration, actual application screens and fictional data. Select a chapter to jump.")}</p>
- <div class="links"><a href="${internal('./','#examples')}">${t("动手验算","Try the cases")} ↗</a><a href="${root}/blob/main/guides/film.md">${t("双语文字稿与来源","Bilingual transcript and sources")} ↗</a><a href="${release}FundHarbor-v0.9.0-film2-zh.mp4">${t("内嵌中文字幕版","Chinese hard-subbed MP4")} ↓</a></div>
+ <div class="links"><a href="${internal('./','#examples')}">${t("动手验算","Try the cases")} ↗</a><a href="${root}/blob/main/guides/${legacy?"film":"film3"}.md">${t("双语文字稿与来源","Bilingual transcript and sources")} ↗</a><a href="${legacy?release+"FundHarbor-v0.9.0-film2-zh.mp4":media+"FundHarbor-zh.mp4"}" download>${t("内嵌中文字幕版","Chinese hard-subbed MP4")} ↓</a>
+ <a class="edition" href="${legacy?internal("watch.html"):"watch.html?lang="+t("zh","en")+"&v=film2"}">${legacy?t("第三版 · 操作演示","V3 · Workflow tour"):t("第二版 · 算例与合并抵销","V2 · Examples and eliminations")}　${legacy?"01:54":"03:43"} ↗</a></div>
  </section>`;
  const prior=q("video");
  if(prior){
@@ -186,10 +200,15 @@ function player(pos,play,chosen){
  }
  id('main').replaceChildren(template.content);
  const v=q("video");
- const sync=()=>{const mode=Array.from(v.textTracks).find(x=>x.mode==="showing")?.language||"off";all('[data-lang]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===mode))};
- const track=lang=>{for(const tr of v.textTracks)tr.mode=tr.language===lang?'showing':'disabled';sync()};
+ const sync=()=>{const active=Array.from(v.textTracks).find(x=>x.mode==="showing")?.language;const mode=({zho:"zh",eng:"en"})[active]||active||"off";all('[data-lang]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===mode))};
+ // Prefer the two WebVTT tracks even when the browser exposes MP4 text tracks.
+ const track=lang=>{
+  const requested=v.querySelector('track[srclang="'+lang+'"]')?.track;
+  for(const tr of v.textTracks)tr.mode=tr===requested?'showing':'disabled';
+  sync();
+ };
  const current=()=>{const i=Math.max(0,chapters.filter(c=>v.currentTime>=c[0]-.025).length-1);all('[data-time]').forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'))};
- const jump=(p,go)=>{if(p>=0&&p<223.47)v.currentTime=p;if(go)v.play().catch(()=>{});current()};
+ const jump=(p,go)=>{if(p>=0&&p<runtime)v.currentTime=p;if(go)v.play().catch(()=>{});current()};
  all('[data-lang]').forEach(b=>b.onclick=()=>track(b.dataset.lang));
  all('[data-time]').forEach(b=>b.onclick=()=>{
   jump(Number(b.dataset.time),true);

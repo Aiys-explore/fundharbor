@@ -2,13 +2,13 @@
 
 **一套本地运行的私募基金运营工作台，连接投资人准入、交易、会计、分配与通知。**
 
-[English](README.md) · [在线改金额试算](https://aiys-explore.github.io/fundharbor/?lang=zh#examples) · [看 3 分 43 秒演示](https://aiys-explore.github.io/fundharbor/watch.html?lang=zh&v=film2) · [下载 v0.9.0](https://github.com/Aiys-explore/fundharbor/releases/tag/v0.9.0)
+[English](README.md) · [在线改金额试算](https://aiys-explore.github.io/fundharbor/?lang=zh#examples) · [看 1 分 54 秒操作演示](https://aiys-explore.github.io/fundharbor/watch.html?lang=zh&v=film3) · [下载 v0.9.0](https://github.com/Aiys-explore/fundharbor/releases/tag/v0.9.0)
 
 一笔 250 万元的退出款，逐项目计算的 Carry 是 **247,500 元**，按整基金通用条款复算是 **81,000 元**。两张表都平，签字前该核对什么？
 
 打开 [Keel 交互算例](https://aiys-explore.github.io/fundharbor/?lang=zh#keel)，把退出额改到Drift 第一档上限上下 1 元。再看各档计提、每户应付和已经付出的钱。基准情形下，16.65 万元是需要解释的口径差异，尚未实际支付，已付超额为零。
 
-[![示例成长二期工作台，展示应收缴款、复核任务与运营入口](docs/media/start.png)](https://aiys-explore.github.io/fundharbor/watch.html?lang=zh&v=film2)
+[![示例成长二期工作台，展示应收缴款、复核任务与运营入口](docs/media/start.png)](https://aiys-explore.github.io/fundharbor/watch.html?lang=zh&v=film3)
 
 ## 在 Windows x64 上运行
 
@@ -61,6 +61,6 @@
 
 ## 开发与核验
 
-源码包含 Python、JSX、CSS、JE 回放源码、文档模板、可直接运行的前端资源及合成测试。[架构](guides/architecture.md) · [构建](guides/build.md) · [测试范围](guides/verification.md) · [双语视频文字稿](guides/film.md) · [贡献指南](CONTRIBUTING.md)
+源码包含 Python、JSX、CSS、JE 回放源码、文档模板、可直接运行的前端资源及合成测试。[架构](guides/architecture.md) · [构建](guides/build.md) · [测试范围](guides/verification.md) · [双语视频文字稿](guides/film3.md) · [贡献指南](CONTRIBUTING.md)
 
 FundHarbor 自研代码按 **AGPL-3.0-only** 发布。原有组件保留各自版权及许可。详见 [LICENSE](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
